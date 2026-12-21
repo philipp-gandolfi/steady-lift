@@ -1,0 +1,6 @@
+name,mode,filer_type,cik,parent,parent_cik,country,programs,source_url,notes
+Example Air Cargo Inc.,air,sec_10k,9999900001,,,US,,data/synthetic/synthetic_partners.csv,Fictional test operator.
+Example Regional Air Freight Inc.,air,sec_10k,9999900002,,,US,,data/synthetic/synthetic_partners.csv,Fictional test operator.
+Example Harbor Cargo Inc.,sea,sec_10k,9999900003,,,US,,data/synthetic/synthetic_partners.csv,Fictional test operator.
+Example Ocean Lines PLC,sea,sec_20f,9999900004,,,GB,,data/synthetic/synthetic_partners.csv,Fictional test operator.
+Example Coastal Shipping LLC,sea,private,,Example Coastal Holdings Inc.,,US,,data/synthetic/synthetic_partners.csv,Fictional test operator.

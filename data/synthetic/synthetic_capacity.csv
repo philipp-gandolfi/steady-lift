@@ -1,0 +1,11 @@
+name,metric,as_of,value,source_url,note
+Example Air Cargo Inc.,aircraft,2024-12-31,35,data/synthetic/synthetic_capacity.csv,Synthetic annual commercial aggregate.
+Example Air Cargo Inc.,aircraft,2025-12-31,39,data/synthetic/synthetic_capacity.csv,Synthetic annual commercial aggregate.
+Example Regional Air Freight Inc.,aircraft,2024-12-31,23,data/synthetic/synthetic_capacity.csv,Synthetic annual commercial aggregate.
+Example Regional Air Freight Inc.,aircraft,2025-12-31,21,data/synthetic/synthetic_capacity.csv,Synthetic annual commercial aggregate.
+Example Harbor Cargo Inc.,vessels,2024-12-31,19,data/synthetic/synthetic_capacity.csv,Synthetic annual commercial aggregate.
+Example Harbor Cargo Inc.,vessels,2025-12-31,15,data/synthetic/synthetic_capacity.csv,Synthetic annual commercial aggregate.
+Example Harbor Cargo Inc.,cargo_feu,2024-12-31,142000,data/synthetic/synthetic_capacity.csv,Synthetic annual commercial aggregate.
+Example Harbor Cargo Inc.,cargo_feu,2025-12-31,131000,data/synthetic/synthetic_capacity.csv,Synthetic annual commercial aggregate.
+Example Ocean Lines PLC,vessels,2024-12-31,40,data/synthetic/synthetic_capacity.csv,Synthetic annual commercial aggregate.
+Example Ocean Lines PLC,vessels,2025-12-31,42,data/synthetic/synthetic_capacity.csv,Synthetic annual commercial aggregate.

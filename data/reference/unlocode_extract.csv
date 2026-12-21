@@ -1,0 +1,7 @@
+location_code,name,source_url
+DEBRV,Bremerhaven,https://service.unece.org/trade/locode/de.htm
+DEFRA,Frankfurt am Main,https://service.unece.org/trade/locode/de.htm
+NLAMS,Amsterdam,https://service.unece.org/trade/locode/nl.htm
+NLRTM,Rotterdam,https://service.unece.org/trade/locode/nl.htm
+USNYC,New York,https://service.unece.org/trade/locode/us.htm
+USSAV,Savannah,https://service.unece.org/trade/locode/us.htm

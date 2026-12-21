@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Overview{% endblock %} · Steady Lift</title>
+<style>
+:root{color-scheme:light;--paper:#fff;--canvas:#f4f5f4;--ink:#18201f;--muted:#4e5856;--line:#d8dedb;--accent:#f2d54f;--dark:#1e2a27;--green:#15563d;--amber:#734800;--red:#86262a}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--canvas);font:1rem/1.5 system-ui,sans-serif}
+a{color:#234c44;text-underline-offset:.16em}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #0b6d64;outline-offset:3px}
+header{background:var(--dark);color:white;border-top:5px solid var(--accent)}
+.shell{max-width:1230px;margin:auto;padding:20px clamp(14px,4vw,46px)}
+.topbar{display:flex;justify-content:space-between;gap:16px;align-items:center;padding-bottom:12px}
+.brand{font-weight:750;letter-spacing:.06em;color:#fff;text-decoration:none}
+nav a{color:#fff}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.9rem,4.6vw,3.3rem);line-height:1.08;margin-bottom:.38em;letter-spacing:-.035em}
+h2{font-size:1.15rem;margin-bottom:.35rem}
+h3{font-size:.97rem}
+small,.meta{color:var(--muted)}
+header .meta{color:#dbe5e1}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:16px;margin:0 0 14px}
+.toolbar,.links{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;align-items:end}
+.toolbar label{display:grid;gap:3px;font-size:.86rem;font-weight:620}
+input,select,button,.button{font:inherit;border:1px solid #9daaa5;border-radius:5px;background:#fff;color:inherit;padding:5px 10px}
+button{cursor:pointer}
+.button{text-decoration:none;font-weight:620;white-space:nowrap;display:inline-block}
+.button:hover{background:#e8eeeb}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f1f4f2}
+th button{padding:0;border:0;text-align:left;background:none;font-weight:700;text-decoration:underline;text-underline-offset:.18em}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.badge,.flag{white-space:nowrap;display:inline-block;border-radius:4px;padding:1px 5px;font-size:.81em;font-weight:680}
+.green{background:#def4e8;color:var(--green)}
+.amber{background:#fff0bd;color:var(--amber)}
+.red{background:#ffe4e3;color:var(--red)}
+.synthetic-badge{position:fixed;left:14px;bottom:14px;z-index:20;margin:0;padding:4px 11px;border-radius:5px;background:var(--accent);color:var(--ink);font-weight:750;font-size:.88rem;box-shadow:0 1px 5px rgba(0,0,0,.28)}
+.na{background:#edf0ee;color:#42504b}
+.badge.green::before{content:"\25CF  "}.badge.amber::before{content:"\25B2  "}.badge.red::before{content:"\25A0  "}.badge.na::before{content:"\25CB  "}
+.watch{background:#f6e18a;color:#3c2e00}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.cards .panel{margin:0}
+.press{font-size:.83rem}
+.press td,.press th{padding:4px 5px}
+.ref,.ref a{font-size:.82em;vertical-align:super}
+.sources{overflow-wrap:anywhere}
+.sources li{margin-bottom:6px}
+.screen-only{display:initial}
+.print-only{display:none}
+footer{border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+.muted{color:var(--muted)}
+[hidden]{display:none!important}
+th[aria-sort="ascending"] button::after{content:" \2191"}
+th[aria-sort="descending"] button::after{content:" \2193"}
+@media(max-width:770px){.cards{grid-template-columns:1fr}.portfolio th,.portfolio td{min-width:65px}.badge,.flag{white-space:normal}}
+@media print{
+ @page{size:auto;margin:9mm}
+ *{color:#111!important;background:#fff!important;box-shadow:none!important}
+ body{font:8pt/1.23 system-ui,sans-serif}
+ .shell{max-width:none;padding:3pt 0}
+ header{border:0}
+ h1{font-size:20pt;margin:0 0 3pt}
+ h2{font-size:9.5pt;margin:0 0 2pt}
+ h3{font-size:8.5pt}
+ .screen-only,.toolbar,.links,.topbar,nav,details,.screen-row,.synthetic-badge{display:none!important}
+ .print-only{display:initial}
+ .cards{display:block;column-count:2;column-gap:6pt}
+ .cards .panel{margin-bottom:4pt}
+ .panel{padding:3pt;margin-bottom:4pt;border-radius:0;break-inside:avoid}
+ .press{font-size:7.4pt}
+ td,th,.press td,.press th{padding:1.1pt 2pt}
+ .badge,.flag{border:1px solid #666;padding:0 2pt}
+ .badge::before{content:none!important}
+ ol,ul{margin:2pt 0;padding-left:13pt}
+ .sources ol{column-count:2;column-gap:8pt}
+ .sources li{margin:0;break-inside:avoid}
+ footer{font-size:6.5pt}
+ a{text-decoration:none}
+}
+{% if (mode is defined and mode == "offline") or (audience is defined and audience == "public") %}body{padding-bottom:64px}
+@media print{body{padding-bottom:0}@page{@top-right{content:"Synthetic example";font:700 7pt system-ui,sans-serif}}}{% endif %}
+{% block style %}{% endblock %}
+</style>
+</head>
+<body>
+{% if (mode is defined and mode == "offline") or (audience is defined and audience == "public") %}<p class="synthetic-badge" role="note">Synthetic example</p>{% endif %}
+<header>
+  <div class="shell">
+    <div class="topbar">
+      <a class="brand" href="{% block home_link %}index.html{% endblock %}">Steady Lift</a>
+      {% if method_link is defined and method_link %}<nav aria-label="Documentation"><a href="{{ method_link }}">Data and methods</a></nav>{% endif %}
+    </div>
+    {% block heading %}{% endblock %}
+    {% if run_date is defined and run_date %}<p class="meta">Report generated {{ run_date | prose_date }}{% if data_window is defined and data_window %} · {{ data_window }}{% endif %}</p>{% endif %}
+    {% if mode is defined and mode == "offline" %}<p class="meta">Synthetic demonstration · built offline</p>{% elif mode is defined and mode == "live" %}<p class="meta">Private results · public-source data</p>{% elif mode is defined and mode == "local" %}<p class="meta">Local file · processed offline in one batch</p>{% endif %}
+  </div>
+</header>
+<main class="shell">{% block body %}{% endblock %}</main>
+<footer class="shell"><p>{{ disclaimer }} Steady Lift {{ version }}.</p></footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>

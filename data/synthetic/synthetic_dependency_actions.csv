@@ -1,0 +1,20 @@
+contract_transaction_unique_key,action_date,funding_sub_agency_code,recipient_uei,recipient_name,recipient_parent_uei,recipient_parent_name,federal_action_obligation,type_of_contract_pricing_code,type_of_contract_pricing,sole_proprietorship,organizational_type
+SYNTHETIC-001,2025-06-18,97AS,EXAMPL000101,Example Alder Casting LLC,EXAMPL000001,Example Alder Components Inc.,45000000,J,FIRM FIXED PRICE,false,Corporate Entity
+SYNTHETIC-002,2025-06-18,97AS,EXAMPL000102,Example Alder Fasteners LLC,EXAMPL000001,Example Alder Components Inc.,30000000,U,COST PLUS FIXED FEE,false,Corporate Entity
+SYNTHETIC-003,2025-06-18,97AS,EXAMPL000102,Example Alder Fasteners LLC,EXAMPL000001,Example Alder Components Inc.,15000000,Y,TIME AND MATERIALS,false,Corporate Entity
+SYNTHETIC-004,2025-06-18,97AS,EXAMPL000101,Example Alder Casting LLC,EXAMPL000001,Example Alder Components Inc.,-10000000,J,FIRM FIXED PRICE,false,Corporate Entity
+SYNTHETIC-005,2025-06-18,97AS,EXAMPL000002,Example Birch Biomedical Corp.,,,48000000,R,COST PLUS AWARD FEE,false,Corporate Entity
+SYNTHETIC-006,2025-06-18,97AS,EXAMPL000002,Example Birch Biomedical Corp.,,,12000000,K,FIXED PRICE WITH ECONOMIC PRICE ADJUSTMENT,false,Corporate Entity
+SYNTHETIC-007,2025-06-18,97AS,EXAMPL000003,Example Cedar Equipment LLC,,,55000000,J,FIRM FIXED PRICE,false,Corporate Entity
+SYNTHETIC-008,2025-06-18,97AS,EXAMPL000004,Example Dune Power Inc.,,,41000000,J,FIRM FIXED PRICE,false,Corporate Entity
+SYNTHETIC-009,2025-06-18,97AS,EXAMPL000005,Example Elm Infrastructure PLC,,,35000000,K,FIXED PRICE WITH ECONOMIC PRICE ADJUSTMENT,false,Corporate Entity
+SYNTHETIC-010,2025-06-18,97AS,EXAMPL000006,Example Finch Instruments Corporation,,,20000000,J,FIRM FIXED PRICE,false,Corporate Entity
+SYNTHETIC-011,2025-06-18,97AS,EXAMPL000007,Example Grove Fabrications Inc.,,,5000000,L,FIXED PRICE INCENTIVE,false,Corporate Entity
+SYNTHETIC-012,2025-06-18,97AS,EXAMPL000008,Example Harbor Logistics USA LLC,,,24000000,T,COST SHARING,false,Corporate Entity
+SYNTHETIC-013,2025-06-18,97AS,EXAMPL000009,Example Juniper Packaging Ltd.,,,17000000,Z,LABOR HOURS,false,Corporate Entity
+SYNTHETIC-014,2025-06-18,97AS,EXAMPL000010,Example Kestrel Field Services LLC,,,3000000,,,false,Corporate Entity
+SYNTHETIC-015,2025-06-18,97AS,EXAMPL000011,Example Larch Systems Inc.,,,11000000,J,FIRM FIXED PRICE,false,Corporate Entity
+SYNTHETIC-016,2025-06-18,97AS,EXAMPL000012,Example Meridian Aerospace Corp.,,,12000000,J,FIRM FIXED PRICE,false,Corporate Entity
+SYNTHETIC-017,2025-06-18,97AS,EXAMPL000013,Example Nordwork Services Inc.,,,-700000,J,FIRM FIXED PRICE,false,Corporate Entity
+SYNTHETIC-018,2025-06-18,97AS,EXAMPL000014,Example Wren Machning Inc.,,,9000000,V,COST PLUS INCENTIVE FEE,false,Corporate Entity
+SYNTHETIC-019,2025-06-18,97AS,EXAMPL000015,John Doe,,,500,J,FIRM FIXED PRICE,true,Sole Proprietorship

@@ -1,0 +1,5 @@
+# Synthetic data
+
+Clearly labeled examples for demonstrations and offline tests. File names start with `synthetic_`. Entities use invented names such as "Example Air Cargo Inc.". Synthetic records describe no real company, shipment or contract.
+
+SL-C Visibility Bridge: `synthetic_milestones.csv`, `synthetic_milestones.json` and `synthetic_milestone_export.csv` contain 197 fictional journeys. `synthetic_dcsa_events.json` contains the ocean subset in DCSA format. The generator requests 200 journeys with seed 42; three have no rows received by the cutoff and do not appear in the exports or answer key. `synthetic_replay.json` records the requested size, seed and cutoff; `synthetic_answer_key.json` lists the defects planted in each exported shipment and the flags they must raise. Regenerate them with `steady-lift visibility --generate 200 --seed 42`. All identifiers are generated: container numbers use the placeholder owner code ZZZ, air waybills the prefix 000, and TCNs follow the DTR layout with the placeholder DoDAAC prefix ZZ.

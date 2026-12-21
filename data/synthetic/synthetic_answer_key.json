@@ -1,0 +1,1982 @@
+[
+ {
+  "defects": [
+   "stalled_after_loading"
+  ],
+  "expected_flags": [
+   "gone_dark",
+   "overdue_milestone",
+   "reported_exception"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000001"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000002"
+ },
+ {
+  "defects": [
+   "batch_reporting"
+  ],
+  "expected_flags": [
+   "late_receipt"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000003"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000004"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000005"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000006"
+ },
+ {
+  "defects": [
+   "late_loading_report"
+  ],
+  "expected_flags": [
+   "late_receipt"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000007"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000008"
+ },
+ {
+  "defects": [
+   "arrival_overdue",
+   "batch_reporting"
+  ],
+  "expected_flags": [
+   "late_receipt",
+   "overdue_milestone"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000009"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000010"
+ },
+ {
+  "defects": [
+   "gate_in_not_reported"
+  ],
+  "expected_flags": [
+   "missing_milestone"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000011"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000012"
+ },
+ {
+  "defects": [
+   "check_digit_wrong"
+  ],
+  "expected_flags": [
+   "invalid_identifier"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000013"
+ },
+ {
+  "defects": [
+   "late_loading_report"
+  ],
+  "expected_flags": [
+   "late_receipt"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000014"
+ },
+ {
+  "defects": [
+   "batch_reporting"
+  ],
+  "expected_flags": [
+   "late_receipt"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000015"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000016"
+ },
+ {
+  "defects": [
+   "stalled_after_loading"
+  ],
+  "expected_flags": [
+   "gone_dark",
+   "overdue_milestone",
+   "reported_exception"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000017"
+ },
+ {
+  "defects": [
+   "arrival_overdue"
+  ],
+  "expected_flags": [
+   "overdue_milestone"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000018"
+ },
+ {
+  "defects": [
+   "unknown_location"
+  ],
+  "expected_flags": [
+   "location_issue"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000019"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000020"
+ },
+ {
+  "defects": [
+   "late_loading_report",
+   "batch_reporting"
+  ],
+  "expected_flags": [
+   "late_receipt"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000021"
+ },
+ {
+  "defects": [
+   "loaded_not_reported"
+  ],
+  "expected_flags": [
+   "missing_milestone"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000022"
+ },
+ {
+  "defects": [
+   "departure_before_loading"
+  ],
+  "expected_flags": [
+   "sequence_error"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000023"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000024"
+ },
+ {
+  "defects": [
+   "carrier_exception"
+  ],
+  "expected_flags": [
+   "reported_exception"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000025"
+ },
+ {
+  "defects": [
+   "arrival_estimate_revised",
+   "batch_reporting"
+  ],
+  "expected_flags": [
+   "late_receipt"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000027"
+ },
+ {
+  "defects": [
+   "late_loading_report"
+  ],
+  "expected_flags": [
+   "late_receipt"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000028"
+ },
+ {
+  "defects": [
+   "reference_missing"
+  ],
+  "expected_flags": [
+   "missing_reference"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000029"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000030"
+ },
+ {
+  "defects": [
+   "booking_reported_before_it_happened"
+  ],
+  "expected_flags": [
+   "missing_milestone",
+   "negative_latency"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000031"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000032"
+ },
+ {
+  "defects": [
+   "gate_in_not_reported",
+   "batch_reporting"
+  ],
+  "expected_flags": [
+   "late_receipt",
+   "missing_milestone"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000033"
+ },
+ {
+  "defects": [
+   "stalled_after_loading"
+  ],
+  "expected_flags": [
+   "gone_dark",
+   "overdue_milestone",
+   "reported_exception"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000034"
+ },
+ {
+  "defects": [
+   "late_loading_report",
+   "tcn_missing_on_a_row"
+  ],
+  "expected_flags": [
+   "late_receipt",
+   "missing_reference"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000035"
+ },
+ {
+  "defects": [
+   "arrival_overdue"
+  ],
+  "expected_flags": [
+   "overdue_milestone"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000036"
+ },
+ {
+  "defects": [
+   "booking_time_without_offset"
+  ],
+  "expected_flags": [
+   "missing_milestone",
+   "rejected_rows"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000037"
+ },
+ {
+  "defects": [
+   "unknown_location"
+  ],
+  "expected_flags": [
+   "location_issue"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000038"
+ },
+ {
+  "defects": [
+   "batch_reporting",
+   "check_digit_wrong"
+  ],
+  "expected_flags": [
+   "invalid_identifier",
+   "late_receipt"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000039"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000040"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000041"
+ },
+ {
+  "defects": [
+   "late_loading_report"
+  ],
+  "expected_flags": [
+   "late_receipt"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000042"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000043"
+ },
+ {
+  "defects": [
+   "loaded_not_reported"
+  ],
+  "expected_flags": [
+   "missing_milestone"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000044"
+ },
+ {
+  "defects": [
+   "arrival_overdue",
+   "batch_reporting",
+   "tcn_malformed"
+  ],
+  "expected_flags": [
+   "invalid_identifier",
+   "late_receipt",
+   "overdue_milestone"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000045"
+ },
+ {
+  "defects": [
+   "departure_before_loading"
+  ],
+  "expected_flags": [
+   "sequence_error"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000046"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000047"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000048"
+ },
+ {
+  "defects": [
+   "late_loading_report"
+  ],
+  "expected_flags": [
+   "late_receipt"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000049"
+ },
+ {
+  "defects": [
+   "carrier_exception"
+  ],
+  "expected_flags": [
+   "reported_exception"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000050"
+ },
+ {
+  "defects": [
+   "stalled_after_loading",
+   "batch_reporting"
+  ],
+  "expected_flags": [
+   "gone_dark",
+   "late_receipt",
+   "overdue_milestone",
+   "reported_exception"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000051"
+ },
+ {
+  "defects": [
+   "check_digit_wrong"
+  ],
+  "expected_flags": [
+   "invalid_identifier"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000052"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000053"
+ },
+ {
+  "defects": [
+   "arrival_estimate_revised"
+  ],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000054"
+ },
+ {
+  "defects": [
+   "gate_in_not_reported"
+  ],
+  "expected_flags": [
+   "missing_milestone"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000055"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000056"
+ },
+ {
+  "defects": [
+   "batch_reporting",
+   "unknown_location"
+  ],
+  "expected_flags": [
+   "late_receipt",
+   "location_issue"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000057"
+ },
+ {
+  "defects": [
+   "reference_missing"
+  ],
+  "expected_flags": [
+   "missing_reference"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000058"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000059"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000060"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000061"
+ },
+ {
+  "defects": [
+   "booking_reported_before_it_happened"
+  ],
+  "expected_flags": [
+   "missing_milestone",
+   "negative_latency"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000062"
+ },
+ {
+  "defects": [
+   "arrival_overdue",
+   "late_loading_report",
+   "batch_reporting"
+  ],
+  "expected_flags": [
+   "late_receipt",
+   "overdue_milestone"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000063"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000064"
+ },
+ {
+  "defects": [
+   "check_digit_wrong"
+  ],
+  "expected_flags": [
+   "invalid_identifier"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000065"
+ },
+ {
+  "defects": [
+   "loaded_not_reported"
+  ],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000066"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000067"
+ },
+ {
+  "defects": [
+   "stalled_after_loading"
+  ],
+  "expected_flags": [
+   "gone_dark",
+   "overdue_milestone",
+   "reported_exception"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000068"
+ },
+ {
+  "defects": [
+   "departure_before_loading",
+   "batch_reporting"
+  ],
+  "expected_flags": [
+   "late_receipt",
+   "sequence_error"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000069"
+ },
+ {
+  "defects": [
+   "tcn_missing_on_a_row"
+  ],
+  "expected_flags": [
+   "missing_milestone",
+   "missing_reference"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000070"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000071"
+ },
+ {
+  "defects": [
+   "arrival_overdue"
+  ],
+  "expected_flags": [
+   "overdue_milestone"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000072"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000073"
+ },
+ {
+  "defects": [
+   "booking_time_without_offset"
+  ],
+  "expected_flags": [
+   "missing_milestone",
+   "rejected_rows"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000074"
+ },
+ {
+  "defects": [
+   "batch_reporting"
+  ],
+  "expected_flags": [
+   "late_receipt"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000075"
+ },
+ {
+  "defects": [
+   "unknown_location"
+  ],
+  "expected_flags": [
+   "location_issue"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000076"
+ },
+ {
+  "defects": [
+   "gate_in_not_reported",
+   "late_loading_report"
+  ],
+  "expected_flags": [
+   "late_receipt",
+   "missing_milestone"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000077"
+ },
+ {
+  "defects": [
+   "check_digit_wrong"
+  ],
+  "expected_flags": [
+   "invalid_identifier"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000078"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000079"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000080"
+ },
+ {
+  "defects": [
+   "arrival_estimate_revised",
+   "batch_reporting"
+  ],
+  "expected_flags": [
+   "late_receipt"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000081"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000082"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000083"
+ },
+ {
+  "defects": [
+   "late_loading_report"
+  ],
+  "expected_flags": [
+   "late_receipt"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000084"
+ },
+ {
+  "defects": [
+   "stalled_after_loading"
+  ],
+  "expected_flags": [
+   "gone_dark",
+   "overdue_milestone",
+   "reported_exception"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000085"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000086"
+ },
+ {
+  "defects": [
+   "batch_reporting",
+   "reference_missing"
+  ],
+  "expected_flags": [
+   "late_receipt",
+   "missing_reference"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000087"
+ },
+ {
+  "defects": [
+   "loaded_not_reported"
+  ],
+  "expected_flags": [
+   "missing_milestone"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000088"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000089"
+ },
+ {
+  "defects": [
+   "arrival_overdue",
+   "tcn_malformed"
+  ],
+  "expected_flags": [
+   "invalid_identifier",
+   "overdue_milestone"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000090"
+ },
+ {
+  "defects": [
+   "check_digit_wrong"
+  ],
+  "expected_flags": [
+   "invalid_identifier"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000091"
+ },
+ {
+  "defects": [
+   "departure_before_loading"
+  ],
+  "expected_flags": [
+   "sequence_error"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000092"
+ },
+ {
+  "defects": [
+   "batch_reporting",
+   "booking_reported_before_it_happened"
+  ],
+  "expected_flags": [
+   "late_receipt",
+   "missing_milestone",
+   "negative_latency"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000093"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000094"
+ },
+ {
+  "defects": [
+   "unknown_location"
+  ],
+  "expected_flags": [
+   "location_issue"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000095"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000096"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000097"
+ },
+ {
+  "defects": [
+   "late_loading_report"
+  ],
+  "expected_flags": [
+   "late_receipt"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000098"
+ },
+ {
+  "defects": [
+   "arrival_overdue",
+   "gate_in_not_reported",
+   "batch_reporting"
+  ],
+  "expected_flags": [
+   "late_receipt",
+   "missing_milestone",
+   "overdue_milestone"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000099"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000100"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000101"
+ },
+ {
+  "defects": [
+   "stalled_after_loading"
+  ],
+  "expected_flags": [
+   "gone_dark",
+   "overdue_milestone",
+   "reported_exception"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000102"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000103"
+ },
+ {
+  "defects": [
+   "check_digit_wrong"
+  ],
+  "expected_flags": [
+   "invalid_identifier"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000104"
+ },
+ {
+  "defects": [
+   "late_loading_report",
+   "batch_reporting",
+   "tcn_missing_on_a_row"
+  ],
+  "expected_flags": [
+   "late_receipt",
+   "missing_reference"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000105"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000106"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000107"
+ },
+ {
+  "defects": [
+   "arrival_estimate_revised"
+  ],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000108"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000109"
+ },
+ {
+  "defects": [
+   "loaded_not_reported",
+   "tcn_conflict"
+  ],
+  "expected_flags": [
+   "conflicting_tcn",
+   "missing_milestone"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000110"
+ },
+ {
+  "defects": [
+   "batch_reporting",
+   "booking_time_without_offset"
+  ],
+  "expected_flags": [
+   "late_receipt",
+   "missing_milestone",
+   "rejected_rows"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000111"
+ },
+ {
+  "defects": [
+   "late_loading_report"
+  ],
+  "expected_flags": [
+   "late_receipt"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000112"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000113"
+ },
+ {
+  "defects": [
+   "unknown_location"
+  ],
+  "expected_flags": [
+   "location_issue"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000114"
+ },
+ {
+  "defects": [
+   "departure_before_loading"
+  ],
+  "expected_flags": [
+   "sequence_error"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000115"
+ },
+ {
+  "defects": [
+   "reference_missing"
+  ],
+  "expected_flags": [
+   "missing_reference"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000116"
+ },
+ {
+  "defects": [
+   "arrival_overdue",
+   "batch_reporting",
+   "check_digit_wrong"
+  ],
+  "expected_flags": [
+   "invalid_identifier",
+   "late_receipt",
+   "overdue_milestone"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000117"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000118"
+ },
+ {
+  "defects": [
+   "stalled_after_loading",
+   "late_loading_report"
+  ],
+  "expected_flags": [
+   "gone_dark",
+   "late_receipt",
+   "overdue_milestone",
+   "reported_exception"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000119"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000120"
+ },
+ {
+  "defects": [
+   "gate_in_not_reported"
+  ],
+  "expected_flags": [
+   "missing_milestone"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000121"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000122"
+ },
+ {
+  "defects": [
+   "batch_reporting"
+  ],
+  "expected_flags": [
+   "late_receipt"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000123"
+ },
+ {
+  "defects": [
+   "booking_reported_before_it_happened"
+  ],
+  "expected_flags": [
+   "missing_milestone",
+   "negative_latency"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000124"
+ },
+ {
+  "defects": [
+   "carrier_exception"
+  ],
+  "expected_flags": [
+   "reported_exception"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000125"
+ },
+ {
+  "defects": [
+   "arrival_overdue",
+   "late_loading_report"
+  ],
+  "expected_flags": [
+   "late_receipt",
+   "overdue_milestone"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000126"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000127"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000128"
+ },
+ {
+  "defects": [
+   "batch_reporting"
+  ],
+  "expected_flags": [
+   "late_receipt"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000129"
+ },
+ {
+  "defects": [
+   "check_digit_wrong"
+  ],
+  "expected_flags": [
+   "invalid_identifier"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000130"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000131"
+ },
+ {
+  "defects": [
+   "loaded_not_reported"
+  ],
+  "expected_flags": [
+   "missing_milestone"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000132"
+ },
+ {
+  "defects": [
+   "late_loading_report",
+   "unknown_location"
+  ],
+  "expected_flags": [
+   "late_receipt",
+   "location_issue"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000133"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000134"
+ },
+ {
+  "defects": [
+   "arrival_estimate_revised",
+   "batch_reporting",
+   "tcn_malformed"
+  ],
+  "expected_flags": [
+   "invalid_identifier",
+   "late_receipt"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000135"
+ },
+ {
+  "defects": [
+   "stalled_after_loading"
+  ],
+  "expected_flags": [
+   "gone_dark",
+   "overdue_milestone",
+   "reported_exception"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000136"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000137"
+ },
+ {
+  "defects": [
+   "departure_before_loading"
+  ],
+  "expected_flags": [
+   "sequence_error"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000138"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000139"
+ },
+ {
+  "defects": [
+   "late_loading_report",
+   "tcn_missing_on_a_row"
+  ],
+  "expected_flags": [
+   "late_receipt",
+   "missing_reference"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000140"
+ },
+ {
+  "defects": [
+   "batch_reporting"
+  ],
+  "expected_flags": [
+   "late_receipt"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000141"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000142"
+ },
+ {
+  "defects": [
+   "gate_in_not_reported",
+   "check_digit_wrong"
+  ],
+  "expected_flags": [
+   "invalid_identifier",
+   "missing_milestone"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000143"
+ },
+ {
+  "defects": [
+   "arrival_overdue"
+  ],
+  "expected_flags": [
+   "overdue_milestone"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000144"
+ },
+ {
+  "defects": [
+   "reference_missing"
+  ],
+  "expected_flags": [
+   "missing_reference"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000145"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000146"
+ },
+ {
+  "defects": [
+   "late_loading_report",
+   "batch_reporting"
+  ],
+  "expected_flags": [
+   "late_receipt"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000147"
+ },
+ {
+  "defects": [
+   "booking_time_without_offset"
+  ],
+  "expected_flags": [
+   "missing_milestone",
+   "rejected_rows"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000148"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000149"
+ },
+ {
+  "defects": [
+   "carrier_exception"
+  ],
+  "expected_flags": [
+   "reported_exception"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000150"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000151"
+ },
+ {
+  "defects": [
+   "unknown_location"
+  ],
+  "expected_flags": [
+   "location_issue"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000152"
+ },
+ {
+  "defects": [
+   "stalled_after_loading",
+   "batch_reporting"
+  ],
+  "expected_flags": [
+   "gone_dark",
+   "late_receipt",
+   "overdue_milestone",
+   "reported_exception"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000153"
+ },
+ {
+  "defects": [
+   "loaded_not_reported"
+  ],
+  "expected_flags": [
+   "missing_milestone"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000154"
+ },
+ {
+  "defects": [
+   "booking_reported_before_it_happened"
+  ],
+  "expected_flags": [
+   "missing_milestone",
+   "negative_latency"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000155"
+ },
+ {
+  "defects": [
+   "check_digit_wrong"
+  ],
+  "expected_flags": [
+   "invalid_identifier"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000156"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000157"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000158"
+ },
+ {
+  "defects": [
+   "batch_reporting"
+  ],
+  "expected_flags": [
+   "late_receipt"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000159"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000160"
+ },
+ {
+  "defects": [
+   "departure_before_loading",
+   "late_loading_report"
+  ],
+  "expected_flags": [
+   "late_receipt",
+   "sequence_error"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000161"
+ },
+ {
+  "defects": [
+   "arrival_estimate_revised"
+  ],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000162"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000163"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000164"
+ },
+ {
+  "defects": [
+   "gate_in_not_reported",
+   "batch_reporting"
+  ],
+  "expected_flags": [
+   "late_receipt"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000165"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000166"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000167"
+ },
+ {
+  "defects": [],
+  "expected_flags": [
+   "missing_milestone"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000168"
+ },
+ {
+  "defects": [
+   "check_digit_wrong"
+  ],
+  "expected_flags": [
+   "invalid_identifier"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000169"
+ },
+ {
+  "defects": [
+   "stalled_after_loading"
+  ],
+  "expected_flags": [
+   "gone_dark",
+   "overdue_milestone",
+   "reported_exception"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000170"
+ },
+ {
+  "defects": [
+   "arrival_overdue",
+   "batch_reporting",
+   "unknown_location"
+  ],
+  "expected_flags": [
+   "late_receipt",
+   "location_issue",
+   "overdue_milestone"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000171"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000172"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000173"
+ },
+ {
+  "defects": [
+   "reference_missing"
+  ],
+  "expected_flags": [
+   "missing_reference"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000174"
+ },
+ {
+  "defects": [
+   "carrier_exception",
+   "late_loading_report",
+   "tcn_missing_on_a_row"
+  ],
+  "expected_flags": [
+   "late_receipt",
+   "missing_reference",
+   "reported_exception"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000175"
+ },
+ {
+  "defects": [
+   "loaded_not_reported"
+  ],
+  "expected_flags": [
+   "missing_milestone"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000176"
+ },
+ {
+  "defects": [
+   "batch_reporting"
+  ],
+  "expected_flags": [
+   "late_receipt"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000177"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000178"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000179"
+ },
+ {
+  "defects": [
+   "arrival_overdue",
+   "tcn_malformed"
+  ],
+  "expected_flags": [
+   "invalid_identifier",
+   "overdue_milestone"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000180"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000181"
+ },
+ {
+  "defects": [
+   "batch_reporting"
+  ],
+  "expected_flags": [
+   "late_receipt"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000183"
+ },
+ {
+  "defects": [
+   "departure_before_loading"
+  ],
+  "expected_flags": [
+   "sequence_error"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000184"
+ },
+ {
+  "defects": [
+   "booking_time_without_offset"
+  ],
+  "expected_flags": [
+   "missing_milestone",
+   "rejected_rows"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000185"
+ },
+ {
+  "defects": [
+   "booking_reported_before_it_happened"
+  ],
+  "expected_flags": [
+   "negative_latency"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000186"
+ },
+ {
+  "defects": [
+   "stalled_after_loading",
+   "gate_in_not_reported"
+  ],
+  "expected_flags": [
+   "gone_dark",
+   "missing_milestone",
+   "overdue_milestone",
+   "reported_exception"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000187"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000188"
+ },
+ {
+  "defects": [
+   "arrival_estimate_revised",
+   "late_loading_report",
+   "batch_reporting"
+  ],
+  "expected_flags": [
+   "late_receipt"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000189"
+ },
+ {
+  "defects": [
+   "unknown_location"
+  ],
+  "expected_flags": [
+   "location_issue"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000190"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000191"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000192"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000193"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000194"
+ },
+ {
+  "defects": [
+   "batch_reporting",
+   "check_digit_wrong"
+  ],
+  "expected_flags": [
+   "invalid_identifier",
+   "late_receipt"
+  ],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000195"
+ },
+ {
+  "defects": [
+   "late_loading_report"
+  ],
+  "expected_flags": [
+   "late_receipt"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000196"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000197"
+ },
+ {
+  "defects": [
+   "arrival_overdue",
+   "loaded_not_reported"
+  ],
+  "expected_flags": [
+   "missing_milestone",
+   "overdue_milestone"
+  ],
+  "feed": "example-air",
+  "mode": "air",
+  "shipment_ref": "DEMO-AIR-000198"
+ },
+ {
+  "defects": [],
+  "expected_flags": [],
+  "feed": "example-ocean",
+  "mode": "sea",
+  "shipment_ref": "DEMO-SEA-000199"
+ }
+]

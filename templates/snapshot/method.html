@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Snapshot method{% endblock %}
+{% block heading %}<h1>Snapshot method</h1>{% endblock %}
+{% block body %}
+<section class="panel">
+  <h2>Evidence and periods</h2>
+  <p>Each observation cites its dataset and date. Issuer fiscal years, federal fiscal years, trading dates, and filing dates have distinct meanings.</p>
+  <p>Obligations represent prime award transactions. The revenue comparison uses the issuer’s fiscal dates and USD financial statements.</p>
+  <p>Fuel sensitivity holds volume and other expenses constant and assumes a {{ "%g" | format(method.parameters.fuel_shock.value * 100) }}% price increase with no hedging or pass-through.</p>
+</section>
+<section class="panel" id="coverage">
+  <h2>Coverage</h2>
+  <p>Coverage divides the number of latest numeric observations by the number of dashboard indicators applicable to the partner’s transport mode. A reported zero counts as present. Missing and unreported values lower coverage.</p>
+  <p>Partner and parent metadata, historical rows, and flags sit outside the denominator. Private and non-SEC operators usually have lower observed coverage.</p>
+</section>
+<section class="panel">
+  <h2>Interpretation</h2>
+  <p>Flags identify observations for review. Commercial capacity comes from dated whole-company public disclosures. Verify identity for any potential match to the Specially Designated Nationals (SDN) List.</p>
+</section>
+<div class="links"><a class="button" href="methodology-snapshot.md" download>Download full methodology</a><a class="button" href="index.html">Back to portfolio</a></div>
+{% endblock %}

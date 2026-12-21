@@ -1,0 +1,11 @@
+{% macro band_chip(band) -%}
+<span class="badge {{ 'na' if band == 'n/a' else band }}">{{ band_labels[band] }}</span>
+{%- endmacro %}
+
+{% macro source_list(sources) -%}
+<ul class="sources">
+{% for s in sources %}
+  <li><a href="{{ s.url }}">{{ s.dataset }}</a>{% if s.note %} · {{ s.note }}{% endif %} · retrieved {{ s.retrieved_at | prose_date }}</li>
+{% endfor %}
+</ul>
+{%- endmacro %}

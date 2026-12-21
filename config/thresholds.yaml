@@ -1,0 +1,163 @@
+# Every band threshold, watch rule and method parameter. The code holds no threshold values.
+#
+# One section per module (snapshot, dependency, visibility) with three parts:
+#   bands:      one rule per indicator key. Ordered conditions [{band, direction, value}];
+#               the first match decides the band, otherwise the 'otherwise' band applies.
+#               direction: lt (below), le (at or below), gt (above), ge (at or above).
+#   watch:      early-warning rules: indicator, direction, value.
+#   parameters: method settings: value.
+# Every entry states its rationale and a source, or the word ASSUMPTION.
+
+snapshot:
+  bands:
+    current_ratio:
+      conditions: [{band: red, direction: lt, value: 1.0}, {band: green, direction: ge, value: 1.5}]
+      otherwise: amber
+      rationale: Current assets offer less or more cushion relative to current liabilities.
+      source: ASSUMPTION
+    cash_runway:
+      conditions: [{band: red, direction: lt, value: 0.5}, {band: green, direction: ge, value: 1.0}]
+      otherwise: amber
+      rationale: Cash can cover fewer or more quarters of average operating expense at the reported cost base.
+      source: ASSUMPTION
+    net_debt_ebitda:
+      conditions: [{band: red, direction: gt, value: 4.0}, {band: green, direction: le, value: 2.5}]
+      otherwise: amber
+      rationale: Net debt represents more or fewer years of EBITDA at its reported level.
+      source: ASSUMPTION
+    interest_coverage:
+      conditions: [{band: red, direction: lt, value: 1.5}, {band: green, direction: ge, value: 3.0}]
+      otherwise: amber
+      rationale: Operating earnings offer a smaller or larger cushion to cover interest.
+      source: ASSUMPTION
+    operating_margin:
+      conditions: [{band: red, direction: lt, value: 0}, {band: green, direction: ge, value: 5}]
+      otherwise: amber
+      rationale: Operating margin measures the operating profit left from each dollar of revenue.
+      source: ASSUMPTION
+    margin_trend:
+      conditions: [{band: red, direction: lt, value: -4}, {band: green, direction: ge, value: 0}]
+      otherwise: amber
+      rationale: The change in operating margin is measured in percentage points across three annual periods.
+      source: ASSUMPTION
+    revenue_yoy:
+      conditions: [{band: red, direction: lt, value: -10}, {band: green, direction: ge, value: 0}]
+      otherwise: amber
+      rationale: Sales growth compares revenue with the prior comparable period in the same currency.
+      source: ASSUMPTION
+    altman_z:
+      conditions: [{band: red, direction: lt, value: 1.10}, {band: green, direction: gt, value: 2.60}]
+      otherwise: amber
+      rationale: Altman’s 4.35 and 5.85 cutoffs less the 3.25 constant mark the two Z-double-prime boundaries.
+      source: "https://www.stoxx.com/documents/stoxxnet/Documents/Others/marketing/2_Evolution%20of%20Edward%20Altman%20Z-Score.stoxx.pdf#page=28"
+    late_filings:
+      conditions: [{band: red, direction: ge, value: 2}, {band: amber, direction: ge, value: 1}]
+      otherwise: green
+      rationale: Late-filing notices indicate a delay for review.
+      source: ASSUMPTION
+    non_reliance:
+      conditions: [{band: red, direction: ge, value: 1}]
+      otherwise: green
+      rationale: A Form 8-K Item 4.02 disclosure is a financial-reporting review signal.
+      source: https://www.sec.gov/files/form8-k.pdf
+    bankruptcy:
+      conditions: [{band: red, direction: ge, value: 1}]
+      otherwise: green
+      rationale: A Form 8-K Item 1.03 disclosure is a filing review signal.
+      source: https://www.sec.gov/files/form8-k.pdf
+    triggering_events:
+      conditions: [{band: amber, direction: ge, value: 1}]
+      otherwise: green
+      rationale: A Form 8-K Item 2.04 disclosure is a contractual-obligation review signal.
+      source: https://www.sec.gov/files/form8-k.pdf
+    defense_share:
+      conditions: [{band: red, direction: ge, value: 40}, {band: amber, direction: ge, value: 20}]
+      otherwise: green
+      rationale: A larger obligations-to-revenue proxy calls for review of concentration and period alignment.
+      source: ASSUMPTION
+    federal_concentration:
+      conditions: [{band: red, direction: ge, value: 75}, {band: amber, direction: ge, value: 50}]
+      otherwise: green
+      rationale: A higher share indicates more concentration in one funding agency.
+      source: ASSUMPTION
+    fuel_share:
+      conditions: [{band: red, direction: ge, value: 30}, {band: amber, direction: ge, value: 15}]
+      otherwise: green
+      rationale: Higher expense share increases sensitivity under the constant-volume scenario.
+      source: ASSUMPTION
+    jet_deviation: &market
+      conditions: [{band: red, direction: ge, value: 20}, {band: amber, direction: ge, value: 10}]
+      otherwise: green
+      rationale: The series is higher or lower relative to its prior 52-week daily mean.
+      source: ASSUMPTION
+    brent_deviation: *market
+    cyber_filings:
+      conditions: [{band: amber, direction: ge, value: 1}]
+      otherwise: green
+      rationale: A published Item 1.05 report is an event for review.
+      source: https://www.sec.gov/files/form8-k.pdf
+    ownership_filings:
+      conditions: [{band: amber, direction: ge, value: 1}]
+      otherwise: green
+      rationale: Items 2.01 and 5.01 concern transactions or shifts in control that warrant reading the filing.
+      source: https://www.sec.gov/files/form8-k.pdf
+    # SDN name candidates are informational; they never assign a risk band.
+  watch:
+    distress_zone: {indicator: altman_z, value: 1.10, direction: lt, rationale: "Review the model's lower zone.", source: "https://www.stoxx.com/documents/stoxxnet/Documents/Others/marketing/2_Evolution%20of%20Edward%20Altman%20Z-Score.stoxx.pdf#page=28"}
+    multiple_red_bands: {value: 2, direction: ge, rationale: Review corroborating red company-level indicators., source: ASSUMPTION}
+    bankruptcy_filing: {indicator: bankruptcy, value: 1, direction: ge, rationale: Review Item 1.03 in context., source: https://www.sec.gov/files/form8-k.pdf}
+    new_cyber_filing: {indicator: cyber_filings, value: 1, direction: ge, rationale: Review new Item 1.05 accessions., source: https://www.sec.gov/files/form8-k.pdf}
+    short_cash_runway: {indicator: cash_runway, value: 0.5, direction: lt, rationale: Review cash relative to the operating cost base., source: ASSUMPTION}
+  parameters:
+    fuel_shock: {value: 0.20, direction: increase, rationale: Constant-volume unhedged price scenario chosen for the prototype., source: ASSUMPTION}
+    market_window_weeks: {value: 52, direction: lookback, rationale: Daily benchmark baseline chosen for the prototype., source: ASSUMPTION}
+    market_min_observations: {value: 200, direction: ge, rationale: Require substantial daily coverage for the baseline., source: ASSUMPTION}
+    filings_window_months: {value: 24, direction: lookback, rationale: Filing lookback chosen for the prototype., source: ASSUMPTION}
+    financial_years: {value: 3, direction: lookback, rationale: Annual comparison window chosen for the prototype., source: ASSUMPTION}
+    federal_years: {value: 3, direction: lookback, rationale: Completed federal fiscal years for funding comparisons., source: ASSUMPTION}
+    fiscal_alignment_days: {value: 7, direction: le, rationale: Tolerance for comparing periods affected by a 52/53-week fiscal calendar., source: ASSUMPTION}
+    annual_window_min_days: {value: 350, direction: ge, rationale: Exclude short transition periods from annual comparisons., source: ASSUMPTION}
+    annual_window_max_days: {value: 380, direction: le, rationale: Allow ordinary 52/53-week fiscal years., source: ASSUMPTION}
+    altman_coefficients: {value: [6.56, 3.26, 6.72, 1.05], direction: multiply, rationale: Coefficients for the original non-manufacturer Z-double-prime equation., source: "https://web-docs.stern.nyu.edu/salomon/docs/creditdebtmarkets/S-CDM-02-06.pdf#page=22"}
+
+dependency:
+  bands:
+    dependency_ratio:
+      conditions:
+        - {band: red, direction: ge, value: 0.50, rationale: An obligations proxy of at least one half merits priority review.}
+        - {band: amber, direction: ge, value: 0.10, rationale: At least one tenth of reported annual revenue warrants a closer look.}
+      otherwise: green
+      rationale: Net agency obligations relative to consolidated annual revenue; screening levels for review, not a finding.
+      source: ASSUMPTION
+    cost_reimbursement_share:
+      conditions:
+        - {band: amber, direction: ge, value: 0.50, rationale: At least half of positive obligations are recorded as cost reimbursement.}
+      otherwise: green
+      rationale: A high cost-reimbursement mix calls for a look at cost allowability and surveillance evidence.
+      source: ASSUMPTION
+  parameters:
+    match_minimum_score: {value: 0.90, direction: at_least, rationale: A candidate needs this score to be proposed for review; only an exact normalized name is accepted without review., source: ASSUMPTION}
+    match_minimum_margin: {value: 0.08, direction: at_least, rationale: A close runner-up requires a reviewer to resolve the identity., source: ASSUMPTION}
+    match_weak_key_candidate: {value: 0.40, direction: at_least, rationale: Preserve a trace of weak candidates that share an indexed name feature., source: ASSUMPTION}
+    minimum_annual_days: {value: 350, direction: at_least, rationale: Admit full fiscal years and exclude interim or short transition periods., source: ASSUMPTION}
+    maximum_annual_days: {value: 380, direction: at_most, rationale: Admit normal 52- and 53-week reporting years., source: ASSUMPTION}
+    minimum_overlap_days: {value: 183, direction: at_least, rationale: Require roughly half a year in common with the federal action-date window., source: ASSUMPTION}
+
+visibility:
+  bands:
+    readiness:
+      label: Feed quality index
+      conditions:
+        - {band: green, direction: ge, value: 90, rationale: Ninety points leaves little to repair before the feed can support in-transit visibility.}
+        - {band: amber, direction: ge, value: 75, rationale: Between 75 and 90 points the feed works but has gaps worth fixing.}
+      otherwise: red
+      rationale: The feed quality index weights complete, timely, ordered and valid reporting; the cutoffs are screening levels.
+      source: ASSUMPTION
+  parameters:
+    gone_dark_hours: {value: 48, direction: at_least, rationale: Two days without an actual update on an unfinished shipment calls for a follow-up., source: ASSUMPTION}
+    on_time_hours: {value: 12, direction: at_most, rationale: Half a day from the event to its report counts as timely for planning., source: ASSUMPTION}
+    eta_grace_hours: {value: 24, direction: at_least, rationale: An estimate one day in the past without an actual report marks the milestone as overdue., source: ASSUMPTION}
+    weight_completeness: {value: 0.40, rationale: Missing milestones hurt visibility most., source: ASSUMPTION}
+    weight_timeliness: {value: 0.25, rationale: Late reports delay every decision built on them., source: ASSUMPTION}
+    weight_consistency: {value: 0.15, rationale: Milestones out of order point to clock or mapping errors., source: ASSUMPTION}
+    weight_validity: {value: 0.20, rationale: Rows must pass identifier, location and clock checks to be usable., source: ASSUMPTION}

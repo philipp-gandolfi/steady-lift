@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Partner Snapshot{% endblock %}
+{% block heading %}<h1>Partner Snapshot</h1>{% endblock %}
+{% block body %}
+<section class="panel">
+  <h2>Partner portfolio</h2>
+  <div class="toolbar">
+    <label>Search carriers <input id="search" type="search" autocomplete="off"></label>
+    <label>Transport mode <select id="mode"><option value="">All modes</option><option value="air">Air</option><option value="sea">Ocean</option><option value="multimodal">Multimodal</option></select></label>
+    <label>Review flags <select id="review"><option value="">All carriers</option><option value="watch">Flagged for review</option></select></label>
+    <span id="matches" aria-live="polite"></span>
+  </div>
+  <div class="scroll">
+  <table class="portfolio">
+    <thead>
+      <tr>{% for label in ["Carrier", "Transport mode", "Indicator coverage", "Financial indicators", "Federal obligations", "Fuel exposure", "Public disclosures and screening", "Review flags"] %}
+        <th scope="col"><button type="button" data-column="{{ loop.index0 }}">{{ label }}</button></th>
+      {% endfor %}</tr>
+    </thead>
+    <tbody id="partners">
+    {% for row in portfolio.findings %}
+      <tr data-mode="{{ row.mode }}" data-watch="{{ 'watch' if row.flags else '' }}">
+        <td data-sort="{{ row.entity.name }}"><a href="partners/{{ row.slug }}.html">{{ row.entity.name }}</a><br><small>{{ row.entity.filer_type }}</small></td>
+        <td data-sort="{{ row.mode }}">{{ mode_labels[row.mode] }}</td>
+        <td data-sort="{{ row.coverage }}"><a href="method.html#coverage">{{ "%.0f"|format(row.coverage*100) }}%</a></td>
+        {% for section in ["A","B","C","D"] %}{% set band=row.section_bands[section] %}
+        <td data-sort="{{ {'n/a':0,'green':1,'amber':2,'red':3}[band] }}"><span class="badge {{ 'na' if band=='n/a' else band }}">{{ band_labels[band] }}</span></td>
+        {% endfor %}
+        <td data-sort="{{ 1 if row.flags else 0 }}">{% if row.flags %}<span class="flag watch">Flagged for review</span> <small>{% for flag in row.flags %}{{ flags[flag] }}{{ ' · ' if not loop.last }}{% endfor %}</small>{% else %}—{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+<div class="links"><a class="button" href="findings.json" download>Download JSON</a><a class="button" href="findings.csv" download>Download CSV</a></div>
+{% endblock %}
+{% block scripts %}
+<script>
+"use strict";
+const list = document.querySelector("#partners");
+const rows = Array.from(list.rows);
+const search = document.querySelector("#search");
+const mode = document.querySelector("#mode");
+const review = document.querySelector("#review");
+const buttons = document.querySelectorAll("th button");
+function filterRows() {
+  let count = 0;
+  const query = search.value.trim().toLowerCase();
+  for (const row of rows) {
+    row.hidden = Boolean((mode.value && row.dataset.mode !== mode.value) ||
+                         (review.value && row.dataset.watch !== review.value) ||
+                         !row.cells[0].dataset.sort.toLowerCase().includes(query));
+    if (!row.hidden) count += 1;
+  }
+  document.querySelector("#matches").textContent = count + " of " + rows.length;
+}
+for (const control of [search, mode, review]) control.addEventListener("input", filterRows);
+for (const button of buttons) {
+  button.addEventListener("click", () => {
+    const column = Number(button.dataset.column);
+    const order = button.parentElement.getAttribute("aria-sort") === "ascending"
+      ? "descending" : "ascending";
+    for (const other of buttons) other.parentElement.removeAttribute("aria-sort");
+    button.parentElement.setAttribute("aria-sort", order);
+    rows.sort((a, b) => {
+      const left = a.cells[column].dataset.sort;
+      const right = b.cells[column].dataset.sort;
+      const result = column < 2 ? left.localeCompare(right, "en-US") : Number(left) - Number(right);
+      return order === "ascending" ? result : -result;
+    });
+    list.append(...rows);
+  });
+}
+filterRows();
+</script>
+{% endblock %}

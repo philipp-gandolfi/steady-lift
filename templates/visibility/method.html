@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% from "_macros.html" import band_chip %}
+{% block title %}Visibility Bridge method{% endblock %}
+{% block heading %}<h1>Visibility Bridge method</h1><p class="meta">How milestones are read, checked and measured</p>{% endblock %}
+{% block style %}@media screen{.panel p+p,.panel table+p,.panel p+table,.panel ul+p{margin-top:.45em}}{% endblock %}
+{% block body %}
+{% set model = settings.model %}
+{% set tms = {} %}{% for label, kind in model.tms_export.milestones.items() %}{% set _ = tms.update({kind: label}) %}{% endfor %}
+{% set dcsa = {} %}{% for code, kind in model.dcsa.codes.items() %}{% set _ = dcsa.update({kind: code}) %}{% endfor %}
+<section class="panel">
+  <h2>Inputs</h2>
+  <p>The bridge reads a generic CSV, JSON or JSON Lines file with documented columns, a CargoWise-style milestone export, and DCSA Track &amp; Trace 2.2 events. Each input row becomes one normalized event in UTC, or an unreadable row with its position and reason. A licensed ANSI X12 214 or 315 mapping can plug in through the same interface; the repository holds no X12 content.</p>
+  <div class="scroll"><table class="press">
+    <thead><tr><th scope="col">Event</th><th scope="col">TMS export label (assumption)</th><th scope="col">DCSA 2.2</th><th scope="col">Ocean</th><th scope="col">Air</th></tr></thead>
+    <tbody>
+    {% for kind in model.event_types %}
+    <tr><td>{{ kind | replace("_", " ") }}</td><td>{{ tms.get(kind, "—") }}</td><td>{{ dcsa.get(kind, "—") }}</td><td>{{ "expected" if kind in model.milestones.sea else "—" }}</td><td>{{ "expected" if kind in model.milestones.air else "—" }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  <p>IATA ONE Record models each of these as a LogisticsEvent with an event time, a time type (actual, estimated or planned) and a location; the mapping document lists the correspondence. Exchanging data in ONE Record format is not part of this prototype.</p>
+</section>
+<section class="panel">
+  <h2>Field checks and exception rules</h2>
+  <ul>
+    <li>Times need a known UTC offset (RFC 3339). Actual, estimated and planned times stay apart.</li>
+    <li>Locations must be UN/LOCODEs and appear in the reference list from the UNECE release.</li>
+    <li>Container numbers must pass the ISO 6346 check digit; air waybills the modulus-7 check of the serial.</li>
+    <li>A TCN must have 17 letters or digits, without I or O in position 16 (Defense Transportation Regulation, Part II, Appendix L; DLMS change ADC 303). Once a shipment carries a TCN, every row must carry the same one.</li>
+    <li>An actual milestone whose event time follows its report time is flagged and left out of the measures.</li>
+  </ul>
+</section>
+<section class="panel">
+  <h2>Measures per feed and shipment</h2>
+  <table class="press">
+    <tr><th scope="row">Due milestones reported</th><td>Due milestones with an actual report, divided by all due milestones. A milestone is due when a later one has an actual report, or when the time in its latest estimate passed more than {{ "%g" | format(settings.eta_grace_hours) }} hours ago (then it is overdue).</td></tr>
+    <tr><th scope="row">Reports on time</th><td>Actual reports received within {{ "%g" | format(settings.on_time_hours) }} hours of the event, divided by all actual reports. Median and 90th percentile (nearest rank) of the delay in hours.</td></tr>
+    <tr><th scope="row">Milestones in order</th><td>Consecutive reported milestones whose times follow the expected order, divided by all such pairs.</td></tr>
+    <tr><th scope="row">Valid rows</th><td>Rows without a failed check, divided by all rows including unreadable ones.</td></tr>
+    <tr><th scope="row">No update after threshold</th><td>Unfinished shipments with no actual update for {{ "%g" | format(settings.gone_dark_hours) }} hours after the later of the last actual milestone and the expected time of the next milestone.</td></tr>
+    <tr><th scope="row">Feed quality index</th><td>100 × ({{ "%.2f" | format(settings.weights.completeness) }} × reported + {{ "%.2f" | format(settings.weights.timeliness) }} × on time + {{ "%.2f" | format(settings.weights.consistency) }} × in order + {{ "%.2f" | format(settings.weights.validity) }} × valid). {% set rule = settings.thresholds.rule("readiness") %}{% for condition in rule.conditions %}{{ band_chip(condition.band) }} {{ comparison_words[condition.direction] }} {{ "%g" | format(condition.value) }}; {% endfor %}{{ band_chip(rule.otherwise) }} otherwise. Conditions apply in the listed order. Weights and cutoffs are prototype assumptions in config/thresholds.yaml.</td></tr>
+  </table>
+  <p>The trend repeats every measure with the rows received by each earlier cutoff, one day apart.</p>
+</section>
+<section class="panel">
+  <h2>Operation and limits</h2>
+  <p>The bridge opens no ports and makes no network calls. It reads one file, validates every field, runs no code from the input and writes static files. docs/benchmark-visibility.json records run time and memory for a local synthetic batch of about one million input rows. Each run processes one file; a schedule can repeat the run for each new file. Streaming would need a separate adapter and its own validation.</p>
+  <p>Milestone sequences and the TMS labels are assumptions for a single transport leg. Military interfaces, multi-leg journeys and authority to operate in a government environment are outside this prototype.</p>
+  <p><a href="visibility-mapping.md" download>Download the mapping and formulas</a> · <a href="index.html">Back to the dashboard</a></p>
+</section>
+{% endblock %}

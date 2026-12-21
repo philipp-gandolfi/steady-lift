@@ -1,7 +1,26 @@
+# Generated output (written by CI)
+/site/
+
+# Local caches
+.cache/
 __pycache__/
-*.egg-info/
-.venv/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Packaging
 build/
 dist/
-.ruff_cache/
-.pytest_cache/
+*.egg-info/
+
+# Environments and secrets
+.venv/
+.env
+
+# Lists of real companies live in the private repository only (decision E08).
+/data/universe/partners.csv
+/data/universe/identities.csv
+/data/universe/capacity.csv
+/data/universe/leak_terms.txt

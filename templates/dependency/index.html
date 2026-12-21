@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% from "_macros.html" import band_chip %}
+{% block title %}Dependency Check{% endblock %}
+{% block home_link %}../index.html{% endblock %}
+{% block style %}
+@media screen{.panel p+p,.panel table+p,.panel p+details{margin-top:.45em}.panel h2+p.meta{margin-bottom:.7em}}
+{% endblock %}
+{% block heading %}
+<h1>Dependency Check</h1>
+<p class="meta">Data source: USAspending · {{ run.agency.name }} ({{ run.agency.code }}), {{ run.agency.toptier }} · {{ cards | length }} ranked vendor group{{ "" if cards | length == 1 else "s" }} of {{ full_vendor_count }} in scope</p>
+{% if run.offline %}<p class="meta">Vendor names, awards, issuer matches and financial values in this demonstration are fictional.</p>{% endif %}
+{% if run.notice %}<p class="meta"><strong>{{ run.notice }}</strong></p>{% endif %}
+{% endblock %}
+{% block body %}
+<div class="links">
+  <a class="button" href="#review">Review queue ({{ review_queue | length }})</a>
+  <a class="button" href="findings.csv" download>Download CSV</a>
+  <a class="button" href="findings.json" download>Download JSON</a>
+  <a class="button" href="audit_trail.csv" download>Download audit trail (CSV)</a>
+</div>
+<section class="panel" aria-labelledby="ranks">
+  <h2 id="ranks">Vendor groups by net prime contract obligations</h2>
+  <p class="meta">Ranked by net prime contract obligations funded by the selected subtier agency. Pricing shares use positive obligation actions.</p>
+  <div class="toolbar">
+    <label for="query">Search vendor, Unique Entity ID, or flag <input id="query" type="search" autocomplete="off"></label>
+    <label for="review-only">Show <select id="review-only"><option value="">All vendor groups</option><option value="yes">Needs human review</option></select></label>
+    <span id="row-count" aria-live="polite"></span>
+  </div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Vendor groups table">
+  <table id="ranking" class="press">
+    <thead><tr>
+      {% for label in ["Rank", "Vendor group", "Net obligations", "Annual revenue", "Net obligations / annual revenue (screening proxy)", "Fixed-price share", "Cost-reimbursement share", "Other or unknown share", "Issuer match score", "Flags"] %}
+      <th scope="col"{% if loop.first %} aria-sort="ascending"{% endif %}><button type="button" data-column="{{ loop.index0 }}">{{ label }}</button></th>
+      {% endfor %}
+    </tr></thead>
+    <tbody>
+    {% for item, metrics, sources in cards %}
+      <tr data-review="{{ 'yes' if item.review_reasons else 'no' }}">
+        <td class="num" data-sort="{{ item.rank }}">{{ item.rank }}</td>
+        <td data-sort="{{ item.entity.name }}"><a href="#vendor-{{ item.rank }}">{{ item.entity.name }}</a>{% if item.entity.uei %}<br><small>{{ item.entity.uei }}</small>{% endif %}</td>
+        {% for key in ["agency_obligations", "annual_revenue", "dependency_ratio", "fixed_price_share", "cost_reimbursement_share", "other_pricing_share", "issuer_match_score"] %}
+        {% set value = metrics[key] %}
+        <td class="num" data-sort="{{ '' if value.value is none else value.value }}">{{ value | value_label }}{% if value.band in ["amber", "red"] %} {{ band_chip(value.band) }}{% endif %}</td>
+        {% endfor %}
+        <td data-sort="{{ item.flags | join(' ') }}">
+          {%- if item.flags -%}
+          {%- if "potential_related_party_review" in item.flags %}<span class="flag watch">{{ "potential_related_party_review" | flag_label }}</span>{% endif -%}
+          {%- set others = item.flags | reject("equalto", "potential_related_party_review") | list -%}
+          {%- if others %}{% if "potential_related_party_review" in item.flags %}<br>{% endif %}<small>{% for flag in others %}{{ flag | flag_label }}{{ " · " if not loop.last }}{% endfor %}</small>{% endif -%}
+          {%- else -%}—{%- endif -%}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% if not cards %}<p>No eligible vendor groups in the input window.</p>{% endif %}
+</section>
+<section id="review" class="panel" aria-labelledby="queue">
+  <h2 id="queue">Review queue</h2>
+  {% if review_queue %}
+  <p class="meta">Each case below needs human review. The queue records review triggers; it draws no accounting conclusion.</p>
+  <ol>
+    {% for item in review_queue %}
+    <li><a href="#vendor-{{ item.rank }}">{{ item.entity.name }}</a> · Needs human review{% if "potential_related_party_review" in item.flags %} · <span class="flag watch">{{ "potential_related_party_review" | flag_label }}</span>{% endif %}<br>{{ item.review_reasons | join(" ") }}</li>
+    {% endfor %}
+  </ol>
+  {% else %}<p>No case met the configured review triggers in this run.</p>{% endif %}
+</section>
+<section aria-labelledby="details">
+  <h2 id="details">Vendor details</h2>
+  <div class="cards">
+    {% for item, metrics, sources in cards %}
+    <article id="vendor-{{ item.rank }}" class="panel">
+      <h3>{{ item.rank }}. {{ item.entity.name }}</h3>
+      <p class="meta">Group {{ item.group_key }}{% if item.entity.cik %} · SEC CIK {{ item.entity.cik }}{% endif %} · {{ item.action_count }} action{{ "" if item.action_count == 1 else "s" }}</p>
+      <table class="press">
+        {% for indicator in item.indicators %}
+        <tr><th scope="row">{{ indicator.label }}</th><td class="num">{{ indicator | value_label }}{% if indicator.band in ["amber", "red"] %} {{ band_chip(indicator.band) }}{% endif %}</td></tr>
+        {% endfor %}
+      </table>
+      <p><strong>Issuer match:</strong> {{ item.match.method | replace("_", " ") }}. {{ item.match.explanation }}</p>
+      {% if item.match.candidate_name %}<p>Candidate {{ item.match.candidate_name }} (CIK {{ item.match.candidate_cik }}).{% if item.match.runner_up_cik %} Runner-up CIK {{ item.match.runner_up_cik }} scored {{ "%.3f" | format(item.match.runner_up_score) }}.{% endif %}</p>{% endif %}
+      {% if item.revenue %}<p>Revenue period {{ item.revenue.start }} to {{ item.revenue.end }} · {{ item.revenue.form }} · {{ item.revenue.overlap_days }} days overlap with the fiscal year.</p>{% endif %}
+      {% if item.review_reasons %}<p><strong>Needs human review.</strong> {{ item.review_reasons | join(" ") }}</p>{% endif %}
+      <details>
+        <summary>Sources ({{ sources | length }})</summary>
+        <ul class="sources">
+          {% for source in sources %}
+          <li><a href="{{ source.url }}">{{ source.dataset }}</a> · retrieved {{ source.retrieved_at | prose_date }}{% if source.note %}<br><small>{{ source.note }}</small>{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </details>
+      <p class="print-only"><small>{{ sources | length }} source record{{ "" if sources | length == 1 else "s" }}; full list in audit_trail.csv under group {{ item.group_key }}.</small></p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+<section class="panel" id="method" aria-labelledby="method-title">
+  <h2 id="method-title">Data and methods</h2>
+  <p>The ratio divides signed prime contract obligations funded by the subtier by the best-aligned consolidated annual USD revenue. It combines federal action dates with issuer accounting periods, and obligations and recognized revenue measure different events, so the ratio is a screening proxy.</p>
+  <p>The screening ratio shows {{ band_chip("amber") }} from {{ "%.0f" | format(method.bands.dependency_review.value * 100) }}% and {{ band_chip("red") }} from {{ "%.0f" | format(method.bands.dependency_high.value * 100) }}%. Cost-reimbursement share shows {{ band_chip("amber") }} from {{ "%.0f" | format(method.bands.cost_reimbursement_review.value * 100) }}%. These levels are prototype assumptions for triage, set in config/thresholds.yaml. The issuer match score measures how similar the compared names are, from 0 to 1. It is not a probability; reviewed matches name their evidence.</p>
+  <p>SFFAS 47 calls for judgment about significant influence and disclosure. Economic dependence alone does not establish a related party; it prompts a review of governing rights, agreements, personnel ties and other evidence. <a href="https://files.fasab.gov/pdffiles/handbook_sffas_47.pdf#page=31">FASAB SFFAS 47, paragraphs 80–89</a>.</p>
+</section>
+<div class="links"><a class="button" href="methodology-dependency.md" download>Download full methodology</a></div>
+{% endblock %}
+{% block scripts %}
+<script>
+"use strict";
+(() => {
+  const table = document.querySelector("#ranking");
+  const body = table.tBodies[0];
+  const rows = Array.from(body.rows);
+  const search = document.querySelector("#query");
+  const review = document.querySelector("#review-only");
+  const counter = document.querySelector("#row-count");
+  const buttons = Array.from(table.tHead.querySelectorAll("th button"));
+  const collator = new Intl.Collator("en-US", { numeric: true, sensitivity: "base" });
+  const text = new Set([1, 9]);
+  function filter() {
+    const query = search.value.trim().toLowerCase();
+    let shown = 0;
+    for (const row of rows) {
+      row.hidden = Boolean((review.value && row.dataset.review !== review.value) ||
+        !row.textContent.toLowerCase().includes(query));
+      if (!row.hidden) shown += 1;
+    }
+    counter.textContent = shown + " of " + rows.length;
+  }
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const column = Number(button.dataset.column);
+      const header = button.parentElement;
+      const order = header.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending";
+      for (const other of buttons) other.parentElement.removeAttribute("aria-sort");
+      header.setAttribute("aria-sort", order);
+      rows.sort((left, right) => {
+        const a = left.cells[column].dataset.sort;
+        const b = right.cells[column].dataset.sort;
+        if (a === b) return Number(left.cells[0].dataset.sort) - Number(right.cells[0].dataset.sort);
+        if (!text.has(column) && (a === "" || b === "")) return a === "" ? 1 : -1;
+        const result = text.has(column) ? collator.compare(a, b) : Number(a) - Number(b);
+        return order === "ascending" ? result : -result;
+      });
+      body.append(...rows);
+    });
+  }
+  search.addEventListener("input", filter);
+  review.addEventListener("input", filter);
+  filter();
+})();
+</script>
+{% endblock %}

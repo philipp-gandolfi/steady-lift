@@ -1,0 +1,130 @@
+# Every host Steady Lift may contact. HttpClient refuses all others, on every redirect hop.
+# Connector contracts validated against provider documentation on 4 December 2026.
+# Live runs only; offline runs read tests/fixtures and data/synthetic.
+
+user_agent_env: SL_USER_AGENT   # declared User-Agent for the SEC: organization name and contact email
+
+sources:
+  sec_edgar:
+    hosts: [data.sec.gov, www.sec.gov]
+    paths: [/submissions/, /api/xbrl/companyfacts/, /files/company_tickers.json]
+    requires_user_agent: true
+    max_requests_per_second: 5     # SEC fair-access limit is 10 per second in aggregate
+    cache_ttl_hours: 20
+    timeout_seconds: 30
+    docs: https://www.sec.gov/search-filings/edgar-application-programming-interfaces
+    terms: https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data
+
+  usaspending:
+    hosts: [api.usaspending.gov]
+    paths: [/api/v2/]
+    max_requests_per_second: 2
+    cache_ttl_hours: 20
+    timeout_seconds: 90
+    docs: https://api.usaspending.gov/docs/endpoints
+
+  usaspending_files:
+    # Agency code crosswalk and generated Custom Award Download archives.
+    hosts: [files.usaspending.gov]
+    paths: [/reference_data/, /generated_downloads/]
+    max_requests_per_second: 2
+    cache_ttl_hours: 144
+    timeout_seconds: 90
+    max_bytes: 1073741824
+    docs: https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/bulk_download/awards.md
+
+  eia_downloads:
+    hosts: [www.eia.gov]
+    paths: [/dnav/pet/hist_xls/]
+    max_requests_per_second: 1
+    cache_ttl_hours: 20
+    docs: https://www.eia.gov/dnav/pet/hist/EER_EPJK_PF4_RGC_DPGD.htm
+
+  ofac:
+    hosts: [sanctionslistservice.ofac.treas.gov]
+    paths: [/api/]
+    max_requests_per_second: 1
+    cache_ttl_hours: 20
+    docs: https://ofac.treasury.gov/sanctions-list-service
+    notice: https://ofac.treasury.gov/sdn-list-data-formats-data-schemas/ofac-technical-actions-in-reverse-chronological-order/20240516_44
+
+  ofac_download:
+    # The Sanctions List Service redirects each download to a published S3 object; the hop is checked too.
+    hosts: [wc2h-sls-prod-public-published.s3.us-gov-west-1.amazonaws.com]
+    max_requests_per_second: 1
+    cache_ttl_hours: 20
+
+# Module endpoints. Hosts above decide what may be contacted; these entries say what each module asks for.
+snapshot:
+  sec:
+    documentation: https://www.sec.gov/search-filings/edgar-application-programming-interfaces
+    access: https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data
+    form_8k: https://www.sec.gov/files/form8-k.pdf
+    submissions: 'https://data.sec.gov/submissions/CIK{cik}.json'
+    submissions_archive: 'https://data.sec.gov/submissions/{file}'
+    companyfacts: 'https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json'
+    tickers: https://www.sec.gov/files/company_tickers.json
+  usaspending:
+    documentation: https://api.usaspending.gov/docs/endpoints
+    toptier: https://api.usaspending.gov/api/v2/references/toptier_agencies/
+    recipient: https://api.usaspending.gov/api/v2/recipient/
+    funding: https://api.usaspending.gov/api/v2/search/spending_by_category/funding_agency/
+    defense_code: '097'
+    # Prime contracts, grants, direct payments and other assistance.
+    # Loans are excluded because the aggregate returns face value as a separate measure.
+    award_types: [A, B, C, D, '02', '03', '04', '05', '06', '09', '10', '11', F001, F002, F005, F006, F007, F008, F009, F010]
+    page_size: 100
+    max_pages: 20
+  eia:
+    jet:
+      series: EER_EPJK_PF4_RGC_DPG
+      documentation: https://www.eia.gov/dnav/pet/hist/EER_EPJK_PF4_RGC_DPGD.htm
+      url: https://www.eia.gov/dnav/pet/hist_xls/EER_EPJK_PF4_RGC_DPGd.xls
+    brent:
+      series: RBRTE
+      documentation: https://www.eia.gov/dnav/pet/hist/rbrteD.htm
+      url: https://www.eia.gov/dnav/pet/hist_xls/RBRTEd.xls
+  ofac:
+    documentation: https://ofac.treasury.gov/sanctions-list-service
+    download_notice: https://ofac.treasury.gov/sdn-list-data-formats-data-schemas/ofac-technical-actions-in-reverse-chronological-order/20240516_44
+    sdn: https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV
+  altman: https://web-docs.stern.nyu.edu/salomon/docs/creditdebtmarkets/S-CDM-02-06.pdf#page=22
+  altman_checked_on: '2026-12-04'
+  coverage_method: method.html#coverage
+
+dependency:
+  endpoints:
+    agency_codes: https://files.usaspending.gov/reference_data/agency_codes.csv
+    award_submit: https://api.usaspending.gov/api/v2/bulk_download/awards/
+    award_status: https://api.usaspending.gov/api/v2/download/status
+    award_files: https://files.usaspending.gov/generated_downloads/
+    sec_tickers: https://www.sec.gov/files/company_tickers.json
+    sec_submissions: https://data.sec.gov/submissions/CIK{cik}.json
+    sec_facts: https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json
+    sec_filing: https://www.sec.gov/Archives/edgar/data/{cik}/{accession}/{filename}
+  cache:
+    agency_seconds: 604800
+    archive_seconds: 518400
+    sec_seconds: 518400
+  downloads:
+    poll_interval_seconds: 5
+    deadline_seconds: 1800
+    initial_batch_months: 1
+    # FPDS makes DoD contract actions public 90 days after signature, and USAspending loads
+    # FPDS data a few days later. A live run without --fiscal-year therefore picks the latest
+    # fiscal year that ended at least this many days ago.
+    # https://www.fpds.gov/common/html/dodDataAvailability.html
+    publication_delay_days: 95
+  contract_pricing:
+    fixed_price: [A, B, J, K, L, M]
+    cost_reimbursement: [R, S, T, U, V]
+    other: [Y, Z]
+  sec:
+    forms: ["10-K", "10-K/A", "20-F", "20-F/A", "40-F", "40-F/A"]
+    tags:
+      us-gaap:
+        - Revenues
+        - RevenueFromContractWithCustomerExcludingAssessedTax
+        - SalesRevenueNet
+      ifrs-full:
+        - Revenue

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Overview{% endblock %}
+{% block heading %}<h1>Steady Lift</h1><p class="meta">Public-data prototypes for logistics partner review, vendor dependency screening and freight data quality.</p>
+{% if audience == "public" %}<p class="meta">Synthetic demonstration · fictional companies, contracts and shipments</p>{% else %}<p class="meta"><strong>Private review bundle · names real companies · keep within approved access</strong></p>{% endif %}{% endblock %}
+{% block body %}
+{% for card in cards %}
+<section class="panel">
+  <h2>{{ card.code }} · {{ card.name }}</h2>
+  <p>{{ card.summary }}</p>
+  {% if card.built %}
+  <p><a href="{{ card.slug }}/index.html">Open {{ card.name }}</a>{% if card.count is not none %} · {{ card.count }} record{{ "" if card.count == 1 else "s" }}{% endif %}{% if card.mode %} · {{ card.mode }} run{% endif %}{% if card.generated_at %} · generated {{ card.generated_at | prose_date }}{% endif %}</p>
+  {% else %}
+  <p>Report unavailable for this run.</p>
+  {% endif %}
+</section>
+{% endfor %}
+<p class="meta">Prototype projects, subscription reports, installation and support: <a href="https://github.com/philipp-gandolfi/steady-lift#working-with-gandolfi-insight">Working with Gandolfi Insight</a>.</p>
+{% endblock %}

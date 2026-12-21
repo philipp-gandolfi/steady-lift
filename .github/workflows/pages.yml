@@ -1,0 +1,58 @@
+name: Demo site
+
+# The public site shows synthetic demonstrations only (project decision E08).
+# Every module runs offline, and `steady-lift site` refuses any live or customer run.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build the synthetic demos
+    # A GitHub Pages site is public even when its repository is private.
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install .
+      - name: SL-A Partner Snapshot (synthetic)
+        run: steady-lift snapshot --out site/snapshot --offline
+      - name: SL-B Dependency Check (synthetic)
+        run: steady-lift dependency --agency-subtier 97AS --fiscal-year 2025 --top 50 --out site/dependency --offline
+      - name: SL-C Visibility Bridge (synthetic)
+        run: steady-lift visibility --input data/synthetic/synthetic_milestones.csv --out site/visibility --offline
+      - name: Site index (refuses live and customer runs)
+        run: steady-lift site --out site
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+
+  deploy:
+    name: Publish to GitHub Pages
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

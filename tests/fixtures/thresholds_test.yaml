@@ -1,0 +1,22 @@
+# Rules for the core tests only. Production rules live in config/thresholds.yaml.
+testmod:
+  bands:
+    current_ratio:
+      conditions: [{band: red, direction: lt, value: 1.0}, {band: green, direction: ge, value: 1.5}]
+      otherwise: amber
+      rationale: Test rule.
+      source: ASSUMPTION
+    altman_z:
+      conditions: [{band: red, direction: lt, value: 1.10}, {band: green, direction: gt, value: 2.60}]
+      otherwise: amber
+      rationale: Test rule with open and closed boundaries.
+      source: https://example.org/altman
+    cyber_filings:
+      conditions: [{band: amber, direction: ge, value: 1}]
+      otherwise: green
+      rationale: Test rule that never turns red.
+      source: ASSUMPTION
+  watch:
+    distress_zone: {indicator: altman_z, direction: lt, value: 1.10, rationale: Test., source: ASSUMPTION}
+  parameters:
+    fuel_shock: {value: 0.2, rationale: Test., source: ASSUMPTION}

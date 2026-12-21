@@ -1,0 +1,354 @@
+{
+  "9900000001": {
+    "cik": 9900000001,
+    "entityName": "Example Alder Components Inc.",
+    "facts": {
+      "us-gaap": {
+        "Revenues": {
+          "units": {
+            "USD": [
+              {
+                "accn": "9900000001-25-000001",
+                "end": "2025-09-30",
+                "filed": "2025-11-30",
+                "form": "10-K",
+                "fp": "FY",
+                "fy": 2025,
+                "start": "2024-10-01",
+                "val": 120000000
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "9900000002": {
+    "cik": 9900000002,
+    "entityName": "Example Birch Biomedical Corp.",
+    "facts": {
+      "us-gaap": {
+        "RevenueFromContractWithCustomerExcludingAssessedTax": {
+          "units": {
+            "USD": [
+              {
+                "accn": "9900000002-25-000002",
+                "end": "2025-09-28",
+                "filed": "2025-11-30",
+                "form": "10-K",
+                "fp": "FY",
+                "fy": 2025,
+                "start": "2024-09-30",
+                "val": 500000000
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "9900000004": {
+    "cik": 9900000004,
+    "entityName": "Example Dune Power Inc.",
+    "facts": {
+      "us-gaap": {
+        "Revenues": {
+          "units": {
+            "USD": [
+              {
+                "accn": "9900000004-25-000004",
+                "end": "2025-09-30",
+                "filed": "2025-11-30",
+                "form": "10-K",
+                "fp": "FY",
+                "fy": 2025,
+                "start": "2024-10-01",
+                "val": 180000000
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "9900000005": {
+    "cik": 9900000005,
+    "entityName": "Example Elm Infrastructure PLC",
+    "facts": {
+      "ifrs-full": {
+        "Revenue": {
+          "units": {
+            "USD": [
+              {
+                "accn": "9900000005-25-000005",
+                "end": "2025-12-31",
+                "filed": "2026-03-28",
+                "form": "20-F",
+                "fp": "FY",
+                "fy": 2025,
+                "start": "2025-01-01",
+                "val": 175000000
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "9900000006": {
+    "cik": 9900000006,
+    "entityName": "Example Finch Instruments Corporation",
+    "facts": {
+      "us-gaap": {
+        "SalesRevenueNet": {
+          "units": {
+            "USD": [
+              {
+                "accn": "9900000006-25-000006",
+                "end": "2025-09-30",
+                "filed": "2025-11-30",
+                "form": "10-K",
+                "fp": "FY",
+                "fy": 2025,
+                "start": "2024-10-01",
+                "val": 200000000
+              },
+              {
+                "accn": "9900000006-25-000002",
+                "end": "2025-09-30",
+                "filed": "2025-11-20",
+                "form": "10-K",
+                "fp": "FY",
+                "fy": 2025,
+                "start": "2024-10-01",
+                "val": 180000000
+              },
+              {
+                "accn": "9900000006-25-000006",
+                "end": "2025-09-30",
+                "filed": "2025-11-30",
+                "form": "10-Q",
+                "fp": "FY",
+                "fy": 2025,
+                "start": "2025-04-01",
+                "val": 95000000
+              },
+              {
+                "accn": "9900000006-25-000006",
+                "end": "2024-12-31",
+                "filed": "2025-02-02",
+                "form": "10-K",
+                "fp": "FY",
+                "fy": 2025,
+                "start": "2024-01-01",
+                "val": 175000000
+              },
+              {
+                "accn": "9900000006-25-000006",
+                "end": "2026-09-30",
+                "filed": "2026-11-22",
+                "form": "10-K",
+                "fp": "FY",
+                "fy": 2025,
+                "start": "2025-10-01",
+                "val": 205000000
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "9900000007": {
+    "cik": 9900000007,
+    "entityName": "Example Grove Fabrications Inc.",
+    "facts": {
+      "us-gaap": {
+        "Revenues": {
+          "units": {
+            "USD": [
+              {
+                "accn": "9900000007-25-000007",
+                "end": "2025-09-30",
+                "filed": "2025-11-30",
+                "form": "10-K",
+                "fp": "FY",
+                "fy": 2025,
+                "start": "2024-10-01",
+                "val": 250000000
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "9900000008": {
+    "cik": 9900000008,
+    "entityName": "Example Harbor International Group Inc.",
+    "facts": {
+      "us-gaap": {
+        "Revenues": {
+          "units": {
+            "USD": [
+              {
+                "accn": "9900000008-25-000008",
+                "end": "2025-09-30",
+                "filed": "2025-11-30",
+                "form": "10-K",
+                "fp": "FY",
+                "fy": 2025,
+                "start": "2024-10-01",
+                "val": 60000000
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "9900000009": {
+    "cik": 9900000009,
+    "entityName": "Example Juniper Packaging Ltd.",
+    "facts": {
+      "ifrs-full": {
+        "Revenue": {
+          "units": {
+            "EUR": [
+              {
+                "accn": "9900000009-25-000009",
+                "end": "2025-09-30",
+                "filed": "2025-11-30",
+                "form": "20-F",
+                "fp": "FY",
+                "fy": 2025,
+                "start": "2024-10-01",
+                "val": 100000000
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "9900000011": {
+    "cik": 9900000011,
+    "entityName": "Example Larch Systems Inc.",
+    "facts": {
+      "us-gaap": {
+        "Revenues": {
+          "units": {
+            "USD": [
+              {
+                "accn": "9900000011-25-000011",
+                "end": "2025-09-30",
+                "filed": "2025-11-30",
+                "form": "10-Q",
+                "fp": "FY",
+                "fy": 2025,
+                "start": "2025-07-01",
+                "val": 12000000
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "9900000012": {
+    "cik": 9900000012,
+    "entityName": "Example Meridian Aerospace Corp.",
+    "facts": {
+      "us-gaap": {
+        "Revenues": {
+          "units": {
+            "USD": [
+              {
+                "accn": "9900000012-25-000012",
+                "end": "2025-09-30",
+                "filed": "2025-11-30",
+                "form": "10-K",
+                "fp": "FY",
+                "fy": 2025,
+                "start": "2024-10-01",
+                "val": 8000000
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "9900000013": {
+    "cik": 9900000013,
+    "entityName": "Example Nordwork Services Inc.",
+    "facts": {
+      "us-gaap": {
+        "Revenues": {
+          "units": {
+            "USD": [
+              {
+                "accn": "9900000013-25-000013",
+                "end": "2025-09-30",
+                "filed": "2025-11-30",
+                "form": "10-K",
+                "fp": "FY",
+                "fy": 2025,
+                "start": "2024-10-01",
+                "val": 50000000
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "9900000014": {
+    "cik": 9900000014,
+    "entityName": "Example Wren Machining Inc.",
+    "facts": {
+      "us-gaap": {
+        "Revenues": {
+          "units": {
+            "USD": [
+              {
+                "accn": "9900000014-25-000014",
+                "end": "2025-09-30",
+                "filed": "2025-11-30",
+                "form": "10-K",
+                "fp": "FY",
+                "fy": 2025,
+                "start": "2024-10-01",
+                "val": 100000000
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "9900000040": {
+    "cik": 9900000040,
+    "entityName": "Example Dune Power LLC",
+    "facts": {
+      "us-gaap": {
+        "Revenues": {
+          "units": {
+            "USD": [
+              {
+                "accn": "9900000040-25-000040",
+                "end": "2025-09-30",
+                "filed": "2025-11-30",
+                "form": "10-K",
+                "fp": "FY",
+                "fy": 2025,
+                "start": "2024-10-01",
+                "val": 240000000
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

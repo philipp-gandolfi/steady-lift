@@ -1,0 +1,159 @@
+name: Live run (private)
+
+# Live results name real companies, so they stay private (project decision E08).
+# This workflow runs only in a private repository and keeps its output as a workflow
+# artifact. The public demo site comes from pages.yml and uses synthetic data only.
+
+on:
+  schedule:
+    - cron: "17 6 * * 1" # Mondays, 06:17 UTC
+    # USAspending builds the SL-B archives for hours; the evening run collects them.
+    - cron: "17 18 * * 1" # Mondays, 18:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live
+  cancel-in-progress: false
+
+jobs:
+  live:
+    name: Build from public sources
+    # Scheduled runs start only where SL_USER_AGENT is set, that is, where live runs belong.
+    if: ${{ github.event_name == 'workflow_dispatch' || vars.SL_USER_AGENT != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      SL_USER_AGENT: ${{ vars.SL_USER_AGENT }}
+      # Optional. Without it, SL-B uses the latest fiscal year whose DoD actions are public.
+      FISCAL_YEAR: ${{ vars.SL_FISCAL_YEAR }}
+    steps:
+      - name: Refuse a public repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          visibility="$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)"
+          if [ "$visibility" != "private" ]; then
+            echo "::error::Live results name real companies and stay private. This repository is $visibility."
+            exit 1
+          fi
+      - name: Check configuration
+        run: |
+          case "$SL_USER_AGENT" in
+            *@*) ;;
+            *)
+              echo "::error::Set the repository variable SL_USER_AGENT to the organization name and a contact email."
+              exit 1
+              ;;
+          esac
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install .
+      # Each module runs even if an earlier one failed, so a probe shows every result.
+      - name: SL-A Partner Snapshot
+        if: ${{ !cancelled() }}
+        run: steady-lift snapshot --universe data/universe/partners.csv --out site/snapshot
+      - name: SL-B Dependency Check
+        if: ${{ !cancelled() }}
+        run: steady-lift dependency --agency-subtier 97AS ${FISCAL_YEAR:+--fiscal-year "$FISCAL_YEAR"} --top 50 --compact-audit --out site/dependency
+      - name: SL-C Visibility Bridge (synthetic feed)
+        if: ${{ !cancelled() }}
+        run: steady-lift visibility --input data/synthetic/synthetic_milestones.csv --out site/visibility --offline
+      - name: Site index (private bundle)
+        if: ${{ !cancelled() }}
+        run: steady-lift site --out site --include-live
+      - name: Review digest (private log)
+        if: ${{ !cancelled() }}
+        run: |
+          python - <<'EOF'
+          import json
+          from pathlib import Path
+
+          def load(slug):
+              path = Path("site") / slug / "findings.json"
+              return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+
+          def show(indicator):
+              value = indicator.get("value")
+              if value is None:
+                  return f"{indicator['key']}=n/a"
+              if indicator.get("unit") in {"USD", "usd"}:
+                  text = f"{value / 1e6:,.1f}M"
+              elif isinstance(value, float):
+                  text = f"{value:,.3g}"
+              else:
+                  text = str(value)
+              return f"{indicator['key']}={text}({indicator['band']})"
+
+          keys = ("altman_z", "current_ratio", "interest_coverage", "revenue_yoy",
+                  "defense_obligations", "defense_share", "federal_concentration",
+                  "fuel_share", "late_filings", "entity_sdn", "parent_sdn")
+          snapshot = load("snapshot")
+          if snapshot:
+              print(f"SL-A {snapshot['mode']} run, {len(snapshot['findings'])} partners")
+              for f in snapshot["findings"]:
+                  bands = " ".join(f"{k}:{v}" for k, v in sorted(f["section_bands"].items()))
+                  print(f"- {f['entity']['name']} [{f['mode']}] coverage {f['coverage']:.0%} | {bands} | flags: {', '.join(f['flags']) or '-'}")
+                  chosen = [i for i in f["indicators"] if i["key"] in keys]
+                  print("    " + "; ".join(show(i) for i in chosen))
+                  if f["coverage"] >= 0.5:
+                      for i in chosen:
+                          if i.get("value") is None:
+                              print(f"    {i['key']} unavailable: {i['rationale']}")
+          dependency = load("dependency")
+          if dependency:
+              rows = dependency["findings"]
+              print(f"SL-B {dependency['mode']} run, {dependency['agency_name']} FY{dependency['federal_fiscal_year']}, {len(rows)} groups, {len(dependency['review_queue'])} in the review queue")
+              for g in rows[:20]:
+                  ind = {i["key"]: i for i in g["indicators"]}
+                  revenue = ind.get("annual_revenue", {}).get("value")
+                  ratio = ind.get("dependency_ratio", {})
+                  print(
+                      f"{g['rank']:>2}. {g['entity']['name']} | net {float(g['net_usd']) / 1e6:,.1f}M"
+                      f" | revenue {'-' if revenue is None else f'{revenue / 1e6:,.0f}M'}"
+                      f" | ratio {'-' if ratio.get('value') is None else format(ratio['value'], '.1%')} ({ratio.get('band', '-')})"
+                      f" | match {(g.get('match') or {}).get('method', '-')} {(g.get('match') or {}).get('score') or ''}"
+                      f" | {g['action_count']} actions | flags: {', '.join(g['flags']) or '-'}"
+                  )
+                  match = g.get("match") or {}
+                  if match.get("candidate_name"):
+                      print(f"      candidate: {match['candidate_name']} (CIK {match.get('candidate_cik')}); {match.get('explanation', '')}")
+          EOF
+      - name: Summary
+        if: ${{ !cancelled() }}
+        run: |
+          python - >> "$GITHUB_STEP_SUMMARY" <<'EOF'
+          import json
+          from pathlib import Path
+
+          print("## Steady Lift live run (private)")
+          for slug, name in (
+              ("snapshot", "SL-A Partner Snapshot"),
+              ("dependency", "SL-B Dependency Check"),
+              ("visibility", "SL-C Visibility Bridge"),
+          ):
+              path = Path("site") / slug / "findings.json"
+              if not path.is_file():
+                  print(f"- {name}: not built")
+                  continue
+              data = json.loads(path.read_text(encoding="utf-8"))
+              count = len(data.get("findings", []))
+              print(f"- {name}: {count} records, {data.get('mode')} run, {data.get('generated_at')}")
+          print()
+          print("The results name real companies. Download the artifact; do not publish it.")
+          EOF
+      - name: Keep the results private
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: steady-lift-live-${{ github.run_number }}
+          path: site
+          retention-days: 90
+          if-no-files-found: error

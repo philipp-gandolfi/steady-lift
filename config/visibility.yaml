@@ -1,0 +1,93 @@
+# SL-C Visibility Bridge: event model, expected milestones and input mappings.
+# Thresholds, weights and bands live in config/thresholds.yaml, section visibility.
+
+event_types: [booked, gate_in, loaded, departed, arrived, discharged, customs_released,
+              out_for_delivery, delivered, exception]
+
+# ASSUMPTION: one transport leg per shipment, milestones in this order. A milestone is due when a
+# later milestone has an actual report, or when its own estimate is older than eta_grace_hours.
+milestones:
+  sea: [booked, gate_in, loaded, departed, arrived, discharged, customs_released,
+        out_for_delivery, delivered]
+  air: [booked, loaded, departed, arrived, customs_released, out_for_delivery, delivered]
+
+# Commercial references each shipment should carry on at least one row, by mode. TCNs are
+# checked when present: once a shipment carries a TCN, every row should carry the same one.
+references:
+  sea: [container_no, bl_no]
+  air: [awb_no]
+# Event types that may come without a location (document and status events).
+location_optional: [booked, exception]
+
+# Trend: the same measures at earlier cutoffs, one per day back from the report cutoff.
+trend_days: 3
+# Shipments listed with their timeline on the page; quality.csv lists every shipment.
+exceptions_shown: 40
+
+limits:
+  max_field_length: 120
+  max_input_bytes: 2147483648
+
+# Generic CSV or JSON: the documented column names. Event codes are matched without regard to
+# case, spaces or hyphens, so "Gate In" reads as gate_in. These spellings are also accepted:
+generic:
+  synonyms:
+    booking_confirmed: booked
+    gate_in_full: gate_in
+    load: loaded
+    departure: departed
+    arrival: arrived
+    discharge: discharged
+    customs_release: customs_released
+    customs_cleared: customs_released
+    out_for_delivery: out_for_delivery
+    proof_of_delivery: delivered
+    delivery: delivered
+  modes: {sea: sea, ocean: sea, air: air}
+  time_types: {actual: actual, act: actual, estimated: estimated, est: estimated,
+               planned: planned, pln: planned}
+
+# ASSUMPTION: a CargoWise-style milestone export. Column and milestone labels differ between
+# installations; adjust them here, not in code. No proprietary schema is reproduced.
+tms_export:
+  columns:
+    shipment_ref: Job Reference
+    tcn: TCN
+    mode: Transport Mode
+    event_code_src: Milestone
+    event_time: Milestone Time
+    event_time_type: Time Status
+    location_code: Location
+    received_at: Received
+    container_no: Container
+    awb_no: Air Waybill
+    bl_no: Bill of Lading
+    carrier: Carrier
+    source_system: Feed
+  milestones:
+    Booking Confirmed: booked
+    Terminal Gate In: gate_in
+    Loaded: loaded
+    Departure: departed
+    Arrival: arrived
+    Discharged: discharged
+    Customs Release: customs_released
+    Out for Delivery: out_for_delivery
+    Proof of Delivery: delivered
+    Exception Reported: exception
+
+# DCSA Track & Trace 2.2 events (JSON array). eventType and its event code map to the event model;
+# other codes are counted as outside the model. Shipment key: booking reference (BKG), then
+# transport document (TRD), then equipment reference.
+dcsa:
+  codes:
+    SHIPMENT CONF: booked
+    EQUIPMENT GTIN: gate_in
+    EQUIPMENT LOAD: loaded
+    TRANSPORT DEPA: departed
+    TRANSPORT ARRI: arrived
+    EQUIPMENT DISC: discharged
+  classifiers: {ACT: actual, EST: estimated, PLN: planned}
+  # Track & Trace 2.2 covers the container journey up to discharge; customs release and
+  # delivery are outside it, so a DCSA feed is measured against this shorter sequence.
+  milestones: [booked, gate_in, loaded, departed, arrived, discharged]

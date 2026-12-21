@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}{{ finding.entity.name }}{% endblock %}
+{% block home_link %}../index.html{% endblock %}
+{% block heading %}
+<h1>{{ finding.entity.name }}</h1>
+<p class="meta">{{ mode_labels[finding.mode] }} · {{ filer_labels[finding.entity.filer_type] }} · <a href="../method.html#coverage" style="color:inherit">{{ "%.0f"|format(finding.coverage*100) }}% coverage</a></p>
+{% endblock %}
+{% block body %}
+<section class="panel press">
+  <p>{% if finding.flags %}<strong class="flag watch">Flagged for review</strong> {% for flag in finding.flags %}<span class="flag">{{ flags[flag] }}</span> {% endfor %}{% else %}No review rule triggered in this run.{% endif %}</p>
+  {% if finding.entity.parent %}<p>Parent {{ finding.entity.parent }}{% if finding.parent_country %} · headquarters {{ finding.parent_country }}{% endif %}</p>{% endif %}
+  {% if finding.programs %}<p>{{ finding.programs }}</p>{% endif %}
+</section>
+<div class="cards">
+{% for group, records in groups.items() %}
+  {% if group != "Reported commercial capacity" %}
+  <section class="panel">
+    <h2>{{ group }}</h2>
+    <table class="press">
+      <thead><tr><th scope="col">Indicator</th><th scope="col">Value</th><th scope="col">Period</th><th scope="col">Review band</th></tr></thead>
+      <tbody>
+      {% for item in records %}
+      <tr class="{{ 'screen-row' if item.key in ['jet_mean','brent_mean','triggering_events'] else '' }}">
+        <td title="{{ item.rationale }}">{{ item.label }}{% if item.key in ['entity_sdn','parent_sdn','fuel_ebit_delta'] and item.value is not none %}<br><small>{{ item.rationale }}</small>{% endif %}</td>
+        <td class="num">{{ value_text(item) }}{% if item.value is not none %}
+          {% set src=item.sources[0] %}<sup class="ref"><a href="#source-{{ reference[(src.dataset,src.url)] }}" aria-label="Source {{ reference[(src.dataset,src.url)] }}">[{{ reference[(src.dataset,src.url)] }}]</a></sup>
+        {% endif %}</td>
+        <td>{{ item.period or "—" }}</td>
+        <td><span class="badge {{ 'na' if item.band=='n/a' else item.band }}">{{ band_text(item) }}</span></td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  {% else %}
+  <section class="panel">
+    <h2>{{ group }}</h2>
+    <p class="press">Reported commercial capacity and throughput, by period.</p>
+    <table class="press"><tbody>
+    {% for item in records %}
+      <tr><th scope="row" title="{{ item.rationale }}">{{ item.label }}</th>
+      <td class="num">{{ value_text(item) }}{% if item.value is not none %}
+          {% set src=item.sources[0] %}<sup class="ref"><a href="#source-{{ reference[(src.dataset,src.url)] }}" aria-label="Source {{ reference[(src.dataset,src.url)] }}">[{{ reference[(src.dataset,src.url)] }}]</a></sup>
+      {% endif %}</td><td>{{ item.period or "—" }}</td></tr>
+    {% endfor %}
+    </tbody></table>
+  </section>
+  {% endif %}
+{% endfor %}
+<section class="panel">
+  <h2>Changes since prior run</h2>
+  <p class="meta press">{% if finding.comparison_status.startswith("Compared with ") %}Compared with {{ finding.comparison_status[14:-1] | prose_date }}.{% else %}{{ finding.comparison_status }}{% endif %}</p>
+  {% if finding.changes %}
+  <table class="press"><thead><tr><th scope="col">Change</th><th scope="col">Prior run</th><th scope="col">Current run</th></tr></thead>
+  <tbody>{% for change in finding.changes %}<tr class="{{ 'screen-row' if loop.index>2 else '' }}"><td>{{ flags.get(change.label,change.label) }}{% if change.sources %}{% set src=change.sources[0] %} <a href="#source-{{ reference[(src.dataset,src.url)] }}">[{{ reference[(src.dataset,src.url)] }}]</a>{% endif %}</td><td>{{ change_text(change, "before") }}</td><td>{{ change_text(change, "after") }}</td></tr>{% endfor %}</tbody></table>
+  {% elif "Compared" in finding.comparison_status %}<p class="press">No value or band changes since the prior run.</p>{% endif %}
+</section>
+</div>
+{% if finding.history %}
+<details class="panel" style="margin-top:12px">
+  <summary>Historical indicators</summary>
+  <div class="scroll"><table class="press">
+      <thead><tr><th scope="col">Indicator</th><th scope="col">Period</th><th scope="col">Value</th><th scope="col">Review band</th></tr></thead>
+      <tbody>{% for item in finding.history %}
+      {% set src=item.sources[0] %}
+      <tr><td>{{ item.label }} <a href="#source-{{ reference[(src.dataset,src.url)] }}">[{{ reference[(src.dataset,src.url)] }}]</a></td><td>{{ item.period }}</td><td>{{ value_text(item) }}</td><td>{{ band_text(item) }}</td></tr>
+      {% endfor %}</tbody></table>
+  </div>
+</details>
+{% endif %}
+<section class="panel sources" style="margin-top:12px">
+  <h2>Sources</h2>
+  <ol class="press">
+  {% for source, notes in source_list %}
+    <li id="source-{{ loop.index }}"><strong>{{ source.dataset }}</strong>
+      {% set link=href(source.url) %}{% if link %}<a href="{{ link }}"><span class="screen-only">{{ source.url }}</span><span class="print-only">[link]</span></a>{% else %}<span class="screen-only">{{ source.url }}</span>{% endif %}
+      <small>· retrieved {{ source.retrieved_at | prose_date }}</small>
+      {% if notes %}<details><summary>Source fields and reporting scope</summary><ul>{% for note in notes %}<li>{{ note }}</li>{% endfor %}</ul></details>{% endif %}
+    </li>
+  {% endfor %}
+  </ol>
+</section>
+<div class="links"><a class="button" href="../index.html">Back to portfolio</a><a class="button" href="{{ finding.slug }}.json" download>Download JSON</a><a class="button" href="{{ finding.slug }}.csv" download>Download CSV</a><button class="button" id="print" type="button">Print snapshot</button></div>
+{% endblock %}
+{% block scripts %}<script>document.querySelector("#print").addEventListener("click", () => window.print());</script>{% endblock %}

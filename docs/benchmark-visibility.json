@@ -1,0 +1,62 @@
+{
+  "hardware": {
+    "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "logical_cpus": 2,
+    "machine": "x86_64",
+    "memory_gib": 7.8,
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39"
+  },
+  "median_report_seconds": 65.456,
+  "note": "report_seconds covers reading, normalizing, measuring and writing all outputs; generating the synthetic file is timed separately.",
+  "offline": true,
+  "python": "3.13.18",
+  "runs": [
+    {
+      "events": 1012437,
+      "events_per_second": 16052,
+      "generate_seconds": 14.827,
+      "measure_seconds": 20.227,
+      "normalize_seconds": 31.56,
+      "outputs_bytes": 512168543,
+      "peak_memory_mib": 889.0,
+      "rejected_rows": 4297,
+      "report_seconds": 63.341,
+      "rows": 1016734,
+      "run": 1,
+      "shipments": 158881,
+      "write_seconds": 11.554
+    },
+    {
+      "events": 1012437,
+      "events_per_second": 14954,
+      "generate_seconds": 19.328,
+      "measure_seconds": 22.508,
+      "normalize_seconds": 32.899,
+      "outputs_bytes": 512168543,
+      "peak_memory_mib": 895.9,
+      "rejected_rows": 4297,
+      "report_seconds": 67.989,
+      "rows": 1016734,
+      "run": 2,
+      "shipments": 158881,
+      "write_seconds": 12.582
+    },
+    {
+      "events": 1012437,
+      "events_per_second": 15533,
+      "generate_seconds": 16.889,
+      "measure_seconds": 21.665,
+      "normalize_seconds": 32.838,
+      "outputs_bytes": 512168543,
+      "peak_memory_mib": 910.6,
+      "rejected_rows": 4297,
+      "report_seconds": 65.456,
+      "rows": 1016734,
+      "run": 3,
+      "shipments": 158881,
+      "write_seconds": 10.952
+    }
+  ],
+  "seed": 42,
+  "shipments": 161290
+}
