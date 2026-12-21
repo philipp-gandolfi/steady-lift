@@ -1,0 +1,40 @@
+name: Use it with your data
+description: You run a team, an agency or a company and want to measure your own records. Tell us which fields you have, and we map them to the contract.
+labels: ["use-with-your-data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Issues are public, so please do not paste real records. Column names and a few made-up rows are enough. If you cannot share even that in public, use the private contact link on the previous page.
+  - type: input
+    id: organization
+    attributes:
+      label: Kind of organization
+      placeholder: City finance department, county agency, nonprofit provider, freight forwarder
+  - type: textarea
+    id: fields
+    attributes:
+      label: The date and ID fields you have
+      description: Copy the column names from your export, one per line, and say what each one means in your system if you know it.
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: What you want to measure
+      description: For example the days from receipt to payment, or the share of records within a target.
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Made-up sample (optional)
+      description: Three to five invented rows with the same columns. No real names, amounts or addresses.
+      render: csv
+  - type: checkboxes
+    id: data
+    attributes:
+      label: Data
+      options:
+        - label: This issue contains no real records and no personal data.
+          required: true

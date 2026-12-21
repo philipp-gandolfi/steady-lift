@@ -1,0 +1,16 @@
+name: Idea or use case
+description: A case the project should cover, or a place where you would use it.
+labels: ["idea"]
+body:
+  - type: textarea
+    id: case
+    attributes:
+      label: The case
+      description: What happens today, and what should the project show or check?
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Data
+      description: Only public or synthetic data. Do not paste real customer or company records.

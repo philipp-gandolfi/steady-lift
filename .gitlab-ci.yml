@@ -1,0 +1,43 @@
+# GitLab CI: the same checks as .github/workflows/tests.yml, so a copy of this
+# repository on GitLab tests itself the same way. GitHub Actions stays the
+# reference; when a check changes there, change it here too.
+#
+# Pipelines run on the default branch, on merge requests and when started by
+# hand. The Python images are referenced by tag on purpose: Dependabot does not
+# update this file, and the tags pick up the images' security fixes.
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_PIPELINE_SOURCE == "web"
+    - if: $CI_PIPELINE_SOURCE == "api"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+stages: [test]
+
+.checks:
+  stage: test
+  timeout: 15m
+  interruptible: true
+  variables:
+    PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    PIP_ROOT_USER_ACTION: "ignore"
+  script:
+    - python -m pip install -e ".[test]" ruff==0.16.9 mypy==2.4.1
+    - ruff check . && ruff format --check .
+    - mypy
+    - pytest -q
+    - example-project # the demo command runs
+
+# Same job names as the required checks on GitHub.
+"Python 3.11":
+  extends: .checks
+  image: python:3.11-slim
+
+"Python 3.12":
+  extends: .checks
+  image: python:3.12-slim
+
+"Python 3.13":
+  extends: .checks
+  image: python:3.13-slim

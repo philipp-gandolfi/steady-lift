@@ -1,0 +1,38 @@
+name: links
+
+# Checks every link in the Markdown files. Many public agencies refuse
+# automated requests, so 403 and 429 count as reachable. On a pull request
+# the result goes to the job summary; the weekly run fails on a dead link.
+# Not a required check: an outside link never blocks a pull request.
+
+on:
+  schedule:
+    - cron: "41 5 * * 1"
+  workflow_dispatch:
+  pull_request:
+    paths: ["**/*.md"]
+
+permissions:
+  contents: read # read the Markdown files; nothing else
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  links:
+    name: Links
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: >-
+            --no-progress --max-retries 3 --retry-wait-time 5 --timeout 30
+            --accept "200..=299,403,429"
+            "./**/*.md"
+          fail: ${{ github.event_name != 'pull_request' }}
+          jobSummary: true

@@ -1,0 +1,24 @@
+name: A fact, date or source is wrong
+description: Point to the sentence or the row and to the public source that shows the correct value.
+labels: ["data-correction"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: File and line, or the claim ID in square brackets, for example [ABC-004].
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What is correct
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Public source
+      description: A link to the official document, dataset or page.
+    validations:
+      required: true

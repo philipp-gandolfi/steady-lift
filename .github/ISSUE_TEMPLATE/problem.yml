@@ -1,0 +1,22 @@
+name: Something does not work
+description: A command fails, a number looks wrong, or a step in the README does not match.
+labels: ["bug"]
+body:
+  - type: input
+    id: command
+    attributes:
+      label: Command you ran
+      placeholder: example-project --scenario regular
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected and what happened
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Where it ran
+      placeholder: Codespaces / macOS + Python 3.13 / Windows + Python 3.12
